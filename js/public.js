@@ -538,13 +538,14 @@ document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeShe
 // Gizlilik (bilgi/veri-gizlilik.md "Yapıyoruz" bölümünün kullanıcı dili)
 const PRIV_BTN = '<button type="button" class="backlink" style="margin:-11px -6px;padding:11px 6px;font-size:inherit" data-pub="privacy">Gizlilik</button>';
 const privacy = () => sheet("Gizlilik", '<h2>Gizlilik</h2><ul style="margin-top:10px">' + [
-  "Cevapların, programın, kayıtların; kilo, sakatlık ve hamilelik bilgilerin <b>sadece bu cihazda</b> durur. Hiçbir sunucuya gitmez, biz de göremeyiz.",
-  !inArt() && window.TK_PUSH_KEY ? "Bildirimleri açarsan sunucuda sadece anonim bir bildirim adresi saklanır; adın, e-postan ya da antrenman verin değil. Bildirimleri kapatınca silinir." : "",
-  !inArt() && window.TK_PUSH_KEY ? "Antrenman hatırlatması açıkken sunucuda yalnız saat, antrenman günlerin ve saat dilimin tutulur; kapatınca silinir. Kayıtların ve cevapların telefonunda kalır." : "",
+  "Cevapların, programın, kayıtların; kilo, sakatlık ve hamilelik bilgilerin <b>sadece bu cihazda</b> durur. Bizim hiçbir sunucumuza gitmez, biz de göremeyiz. (Telefonunun Google yedeği açıksa Google bunları cihaz yedeğine alabilir.)",
+  !inArt() && !window.TK_NATIVE && window.TK_PUSH_KEY ? "Bildirimleri açarsan sunucuda sadece anonim bir bildirim adresi saklanır; adın, e-postan ya da antrenman verin değil. Bildirimleri kapatınca silinir." : "",
+  !inArt() && !window.TK_NATIVE && window.TK_PUSH_KEY ? "Antrenman hatırlatması açıkken sunucuda yalnız saat, antrenman günlerin ve saat dilimin tutulur; kapatınca silinir. Kayıtların ve cevapların telefonunda kalır." : "",
   "Reklam, analitik ya da takip kodu yok.",
   "Hepsini silmek için Profil › Yedek ve kayıtlar › <b>Tüm verileri sil</b>.",
   "Telefon değiştirirken önce Profil › Yedek ve kayıtlar › <b>Yedek al</b>, yeni telefonda yedeği yükle.",
   MED,
+  window.TK_NATIVE ? '<a href="https://mehm24et35.github.io/tatami-kampi/gizlilik.html" target="_blank" rel="noopener">Gizlilik politikasının tamamı</a>' : "",
 ].filter(Boolean).map((x) => "<li>" + x + "</li>").join("") + "</ul>");
 // Program ekranı: "head" = başlığın altındaki tek satır özet (cevaplar, yazdırma, değiştirilen hareketler Profil › Cevaplarım ve ekipman'da)
 window.TK_PROGRAM_EXTRA = (part) => {
@@ -587,7 +588,7 @@ window.TK_SETTINGS_EXTRA = (part) => {
 // Kişi hazır metni kendi yapay zekâsına verir, konuşur, çıkan kodu yapıştırır. Bilgiler bize gelmez; uygulama biçimi, süreyi ve aletleri denetler.
 const aiRow = (m) => { const on = !!(load(KEY_ANS) || {}).ai; return '<section class="slist" style="margin:' + (m || "0 0 16px") + '">' + srowAct(on ? "Yapay zekâ programın" : "Yapay zekânla kendi programını kur", 'data-pub="ai"', on ? "Güncelle ya da uygulamanın programına dön" : "ChatGPT, Gemini ya da Claude ile konuşarak") + "</section>"; };
 window.TK_DAY_FOOT = () => aiRow("16px 0 0"); // Bugün ekranının en altında her gün sabit (Program başındakiyle aynı satır)
-const AI_EQ = { pullbar: "barfiks demiri", band: "direnç bandı", anchor: "bant bağlama yeri", rope: "atlama ipi", stairs: "merdiven", db: "dambıl", kb: "kettlebell", barbell: "halter", rack: "squat sehpası", bench: "düz sehpa", landmine: "landmine ya da köşe",
+const AI_EQ = { pullbar: "barfiks demiri", band: "direnç bandı", anchor: "bant bağlama yeri", rope: "atlama ipi", stairs: "merdiven", db: "dambıl", kb: "kettlebell", barbell: "halter", rack: "squat sehpası", bench: "düz sehpa", landmine: "landmine ya da köşe", tube: "kulplu direnç lastiği", miniband: "mini bant", swissball: "jimnastik topu", abwheel: "karın tekerleği", foamroller: "köpük rulo", trapbar: "trap bar", incbench: "eğimli sehpa", smith: "Smith makinesi", pecdeck: "kelebek makinesi", rowmach: "kürek makinesi", assistmach: "yardımlı barfiks makinesi", hipmach: "kalça açma makinesi", battle: "savaş ipi", pbar: "paralet",
   cable: "kablo", latmach: "lat makinesi", lpmach: "leg press", legmach: "bacak bükme/açma makinesi", pressmach: "press makinesi", cardio: "kardiyo makinesi", rings: "halka/TRX", dip: "paralel bar", box: "kutu", bag: "boks torbası", medball: "sağlık topu", ladder: "koordinasyon merdiveni", outdoor: "açık alan" };
 const AI_L = { yil: { yok: "hiç ya da 3 aydan az", az: "3-12 ay", orta: "1-3 yıl", cok: "3 yıldan fazla" }, freq: { 0: "hiç", "1-2": "haftada 1-2 gün", "3-4": "haftada 3-4 gün", "5+": "haftada 5+ gün" },
   bg: { agirlik: "ağırlık/fitness", kalistenik: "vücut ağırlığı", kosu: "koşu/bisiklet/yüzme", dovus: "dövüş sporu", takim: "takım sporu", yoga: "yoga/pilates" },
@@ -623,7 +624,8 @@ function aiAbout(A) {
   return L.map((x) => "- " + x).join("\n");
 }
 function aiPrompt(A) {
-  const lib = Object.keys(LIB.CATS).filter((c) => c !== "ozel").map((c) => "## " + LIB.CATS[c] + "\n" + Object.values(LIB.EX).filter((e) => e.c === c && !e.ai).map((e) => {
+  const have = E.expandEq(merge(A)); // liste kişinin aletleriyle sınırlı (257 hareketin tamamı metni %40 uzatır); listede olmayan hareket "ozel" olarak yazılabilir
+  const lib = Object.keys(LIB.CATS).filter((c) => c !== "ozel").map((c) => "## " + LIB.CATS[c] + "\n" + Object.values(LIB.EX).filter((e) => e.c === c && !e.ai && e.eq.some((alt) => alt.every((q) => have.has(q)))).map((e) => {
     const eq = e.eq.map((alt) => alt.filter((q) => q !== "none").map((q) => AI_EQ[q] || q).join("+")).filter(Boolean);
     return e.id + ": " + e.n + " / " + e.en + (!eq.length ? "" : " [" + (eq.length < e.eq.length ? "aletsiz ya da " : "") + eq.join(" ya da ") + "]");
   }).join("\n")).join("\n\n");
@@ -642,7 +644,7 @@ function aiPrompt(A) {
     "- dinlenme: setler arası dinlenme, saniye (ör. 90). Isınmada yazma.\n- Kilo (kg) yazma; uygulama kayıtlarıma göre her sette kilo önerir.\n- Bir hareket en fazla 10 set, bir gün en fazla 180 dakika. not: isteğe bağlı kısa ipucu (en fazla 200 harf).\n\n" +
     "BİÇİM (örnek; özel hareket yoksa \"ozel\": [])\n```json\n" + JSON.stringify(ex, null, 1) + "\n```\nÖzel hareket örneği: {\"id\": \"ozel1\", \"ad\": \"Hareketin adı\", \"aciklama\": \"Nasıl yapılır, 1-3 cümle\", \"tur\": \"tekrar\"} · tur: \"tekrar\", \"kg\" (ağırlıkla) ya da \"sure\" (saniye tutulur).\n\n" +
     "BENİM BİLGİLERİM\n" + aiAbout(merge(A)) + "\n\n" + (A.ai ? "ŞU ANKİ PROGRAMIM (değişiklik istersem bunu temel al)\n```json\n" + JSON.stringify(A.ai) + "\n```\n\n" : "") +
-    "HAREKET LİSTESİ (kod: Türkçe ad / İngilizce ad [gereken alet])\n" + lib + "\n";
+    "HAREKET LİSTESİ (yalnız elimdeki aletlerle yapılabilenler; kod: Türkçe ad / İngilizce ad [gereken alet])\n" + lib + "\n";
 }
 let aiPending = null, aiErrText = "";
 const aiCopy = (s) => { try { navigator.clipboard.writeText(s).then(() => toast("Kopyalandı."), () => toast("Kopyalanamadı; metni basılı tutup seç.")); } catch (e) { toast("Kopyalanamadı; metni basılı tutup seç."); } };
@@ -1146,6 +1148,7 @@ window.TK_DAY_BANNER = () => {
   S.push(...appStrips());
   return S.length > 1 && !stripsAll ? S[0] + '<button class="strips-more" data-pub="strips">' + (S.length - 1) + " bildirim daha</button>" : S.join("");
 };
+window.TK_KCAL_NOTE = () => E.kcalNote(load(KEY_ANS)); // Profil › Özet: kcal açıklama cümlesi (hamile / doğum sonrası / 18 yaş altında harcanan enerji)
 window.TK_PROFILE_EXTRA = () => { const ans = load(KEY_ANS) || {}; return ans.cycle > 1 ? '<p class="small muted" style="margin:6px 0 0">' + ans.cycle + ". döngü</p>" : ""; };
 // "Aletlerini doğrula" alt sayfası: çipler mevcut (açılmış) listeyle işaretli; Kaydet → A.eq + eqV=2 + rebuildNow (yapılmış günler bozulmaz)
 let eqSel = null;

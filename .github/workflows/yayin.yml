@@ -28,6 +28,19 @@ jobs:
           echo "$KS_B64" | base64 -d > "$TK_KEYSTORE"
           cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease -PtkVersion="${GITHUB_REF_NAME#v}"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/tatami-kampi.apk"
+      - name: Google Play paketi (AAB; APK güncelleme kartı yok, TK_PLAY=1)
+        continue-on-error: true # Play adımı düşse de APK sürümü ve Pages çıksın
+        env: { TK_KEYSTORE: "${{ runner.temp }}/tatami.jks", TK_KS_PASS: "${{ secrets.TK_KS_PASS }}", TK_REL: "${{ github.ref_name }}", TK_PLAY: "1" }
+        run: |
+          node build.js && npx cap sync android
+          cd android && ./gradlew --no-daemon bundleRelease -PtkVersion="${GITHUB_REF_NAME#v}"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/tatami-kampi.aab"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with: { name: tatami-kampi-play-aab, path: "${{ runner.temp }}/tatami-kampi.aab", retention-days: 30 }
+      - name: Pages için GitHub sürümünü yeniden derle
+        env: { TK_REL: "${{ github.ref_name }}", TK_REPO: "${{ github.repository }}" }
+        run: node build.js
       - name: GitHub Releases
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

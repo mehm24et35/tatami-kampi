@@ -47,7 +47,8 @@ const CUT = tracker.indexOf("</style>") + "</style>".length;
 const trHead = tracker.slice(0, CUT), trBody = tracker.slice(CUT);
 // Android uygulaması: TK_REL = sürüm numarası (GitHub Actions'ta etiketten, v12 → "12"); TK_REPO = APK'ların indiği GitHub deposu
 const WEB_JS = ["lib.js", "engine.js", "anim.js", "public.js"]; // anim.js (hareket canlandırmaları) yalnız web / Android sürümünde
-const REPO = process.env.TK_REPO || "mehm24et35/tatami-kampi", REL = (process.env.TK_REL || "").replace(/\D/g, "");
+// TK_PLAY=1 (Google Play AAB): APK indirme/güncelleme kartı ve "bilinmeyen kaynak" metni çıkar (Play politikası); REPO boş kalır
+const REPO = process.env.TK_PLAY ? "" : (process.env.TK_REPO || "mehm24et35/tatami-kampi"), REL = (process.env.TK_REL || "").replace(/\D/g, "");
 const scripts = "window.TK_NEWS = " + NEWS + "; window.TK_PUSH_KEY = " + JSON.stringify(PUSH.publicKey || "") + "; window.TK_REPO = " + JSON.stringify(REPO) + "; window.TK_REL = " + JSON.stringify(REL) + ";\n" +
   "</script>" + WEB_JS.map((f) => '<script src="js/' + f + "?v=" + BUILD + '"></script>').join("") + "<script>";
 write("dist/web/index.html", head.replace("</head>", withFonts(trHead, LOCAL_FONTS) + "\n</head>") + trBody.replace("/*__DATA__*/", () => scripts) + "\n</body>\n</html>\n");
@@ -68,6 +69,7 @@ const SHELL_EXTRA = JS_URLS.concat(FONTS.map((f) => "fonts/" + f));
 const sw = read("src/sw.js").replace("__BUILD__", BUILD).replace(/(const SHELL = \[[^\]]*)\]/, (m, a) => a + ", " + SHELL_EXTRA.map((u) => JSON.stringify(u)).join(", ") + "]");
 if (!JS_URLS.every((u) => sw.includes(JSON.stringify(u)))) throw new Error("sw.js içinde SHELL dizisi bulunamadı");
 write("dist/web/sw.js", sw);
+write("dist/web/gizlilik.html", read("src/gizlilik.html")); // Play Store gizlilik politikası adresi
 if (fs.existsSync(R("src/icons"))) fs.readdirSync(R("src/icons")).forEach((f) => { fs.mkdirSync(R("dist/web/icons"), { recursive: true }); fs.copyFileSync(R("src/icons", f), R("dist/web/icons", f)); });
 FONTS.forEach((f) => { fs.mkdirSync(R("dist/web/fonts"), { recursive: true }); fs.copyFileSync(R("src/fonts", f), R("dist/web/fonts", f)); });
 // 3) Herkese açık sürümün Claude bağlantısı (tek dosya; yazdırma/indirme yerine kopyala-yapıştır)

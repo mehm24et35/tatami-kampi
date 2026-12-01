@@ -1,5 +1,16 @@
 [
   {
+    "v": "2026-12-01",
+    "t": "Yeni hareketler ve aletler geldi; seansın tahmini kalori harcaması görünüyor",
+    "m": [
+      "65 yeni hareket eklendi (toplam 257): aletsiz ve düşük etkili seçenekler, lastik, top, köpük rulo, paralet, Smith ve kablo hareketleri. Yeni hareketlerin canlandırması henüz yok, açıklamalarıyla gelir.",
+      "14 yeni alet seçilebiliyor: kulplu lastik, mini bant, jimnastik topu, karın tekerleği, köpük rulo, paralet, trap bar, ayarlanabilir sehpa ve salon makineleri. Profil › Cevaplarım ve ekipman'dan ekleyebilirsin.",
+      "Seans başlığında, antrenman bitişinde ve Profil › Özet'te tahmini kalori harcaması görünür (yaklaşık değerdir).",
+      "Bugün ve Program ekranları sadeleşti: bildirimler ve ek kayıtlar sakin satırlar oldu, hafta kutuları tek tip.",
+      "Yeni hareketler gelince programın yeniden kuruldu; yaptığın günler ve kayıtların yerinde."
+    ]
+  },
+  {
     "v": "2026-10-16",
     "t": "Aynı hareket bir antrenmanda artık iki kez çıkmıyor; programın yeniden kuruldu",
     "m": [

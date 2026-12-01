@@ -28,20 +28,34 @@ const EQUIPMENT = [
   { k: "anchor", n: "Bandı bağlayacak sağlam yer (kapı ankrajı, direk)", g: "Temel" },
   { k: "rope", n: "Atlama ipi", g: "Temel" },
   { k: "stairs", n: "Merdiven (en az bir kat; evde ya da yakında)", g: "Temel" },
+  { k: "tube", n: "Kulplu direnç lastiği (tüp tipi)", g: "Temel" },
+  { k: "miniband", n: "Mini bant (kısa halka lastik; diz ve ayak bileği için)", g: "Temel" },
+  { k: "swissball", n: "Jimnastik topu (stability ball, 55-75 cm)", g: "Temel" },
+  { k: "abwheel", n: "Karın tekerleği", g: "Temel" },
+  { k: "foamroller", n: "Köpük rulo (foam roller)", g: "Temel" },
   { k: "db", n: "Dambıl", g: "Ağırlık" },
   { k: "kb", n: "Kettlebell (kulplu gülle)", g: "Ağırlık" },
   { k: "barbell", n: "Uzun bar ve plakalar (halter)", g: "Ağırlık" },
   { k: "rack", n: "Squat sehpası (rack)", g: "Ağırlık" },
   { k: "bench", n: "Düz sehpa (bench)", g: "Ağırlık" },
+  { k: "trapbar", n: "Trap bar (altıgen bar) ve plakalar", g: "Ağırlık" },
+  { k: "incbench", n: "Ayarlanabilir (eğimli yapılabilen) sehpa; düz de kullanılır", g: "Ağırlık" },
   { k: "landmine", n: "Bar ucu sabitleyici (landmine) ya da barın ucunu yaslayacağın sağlam köşe: bir ucu yerde sabit barla itiş ve dönüş", g: "Ağırlık" },
   { k: "cable", n: "Makaralı kablo istasyonu (cable)", g: "Salon" },
   { k: "latmach", n: "Sırt çekiş makinesi (lat pulldown)", g: "Salon" },
   { k: "lpmach", n: "Bacak itme makinesi (leg press)", g: "Salon" },
   { k: "legmach", n: "Bacak bükme / açma makinesi (leg curl / extension)", g: "Salon" },
   { k: "pressmach", n: "Göğüs / omuz itme makinesi (press)", g: "Salon" },
+  { k: "smith", n: "Smith makinesi (raylı bar)", g: "Salon" },
+  { k: "pecdeck", n: "Kelebek makinesi (pec deck)", g: "Salon" },
+  { k: "rowmach", n: "Oturarak kürek makinesi (göğüs destekli)", g: "Salon" },
+  { k: "assistmach", n: "Yardımlı barfiks makinesi", g: "Salon" },
+  { k: "hipmach", n: "Kalça açma makinesi (hip abduction)", g: "Salon" },
+  { k: "battle", n: "Savaş ipi (battle rope), ortası sağlam bir yere bağlı", g: "Salon" },
   { k: "cardio", n: "Koşu bandı, kondisyon bisikleti veya kürek makinesi", g: "Salon" },
   { k: "rings", n: "Askı kayışı ya da jimnastik halkası (TRX), asacak yeriyle", g: "Kalistenik" },
   { k: "dip", n: "Paralel bar (dips)", g: "Kalistenik" },
+  { k: "pbar", n: "Paralet (kısa paralel bar; yerde şınav ve L-oturuş için)", g: "Kalistenik" },
   { k: "box", n: "Kutu (plyo kutusu) ya da sağlam basamak", g: "Kalistenik" },
   { k: "bag", n: "Boks torbası", g: "Dövüş" },
   { k: "medball", n: "Sağlık topu", g: "Dövüş" },
@@ -479,10 +493,217 @@ x("pelvic", { n: "Pelvik Taban Sıkma", en: "Pelvic floor contraction (Kegel)", 
 x("wallplank", { n: "Duvarda Plank", en: "Wall plank", c: "core", pat: "core", lv: "1-2", imp: 0, t: "s", pr: 2, gate: "floor",
   d: "Yere inmeden karın çalışması: eller duvarda ya da tezgahta, vücut düz, karın sıkı. Ayakları geriye aldıkça zorlaşır.", s: ["Ellerini omuz hizasında duvara (ya da sağlam bir tezgaha) koy, ayakları geriye al.", "Baştan topuğa düz çizgi; karnı ve kalçayı sık, süre boyunca tut.", "Zorlaştırmak için ayakları biraz daha geriye al."], h: ["Kalçayı kırmak", "Omuzları kulaklara çekmek"] });
 
+// ================= EK: GENİŞ KİTLE (2026-12-01) =================
+// Başlangıç ve yaşlı / kısıtlı kişiye düşük etkili seçenekler, aletsiz varyasyonlar ve yeni aletlere hareketler. pr düşük tutuldu: mevcut aletlerle
+// gelen hareketler ana seçimin yerini almaz, alternatif (Değiştir) ve ikinci slot olarak girer; yeni aleti olan kişide o alet öne geçer.
+// Aletsiz / düşük etkili
+x("wallpush", { n: "Duvara Şınav", en: "Wall push-up", c: "ust", pat: "hpush", lv: "1-1", st: "wrist:1", t: "r", pr: 3,
+  d: "Şınava en yumuşak başlangıç: eller duvarda, ayaklar yerde. Omuz, dirsek ve bileğe çok az yük biner; yaşlılar ve şınava yeni başlayanlar için.",
+  s: ["Duvara bir kol boyu uzakta dur; ellerini omuz hizasında, omuzdan biraz geniş duvara koy.", "Vücudun baştan topuğa düz bir çizgi olsun, karnını sık.", "Dirsekleri (gövdeye ~45°) bükerek göğsünü duvara yaklaştır.", "Duvarı iterek başa dön. Kolaylaşınca ayaklarını biraz geriye al."], i: ["Topuklar yerde"], h: ["Kalçayı geriye çıkarmak", "Boynu öne uzatmak"] });
+x("clamshell", { n: "Yan Yatarak Kalça Açma", en: "Clamshell", c: "alt", pat: "prehab_knee", lv: "1-3", t: "r", pr: 3, uni: true,
+  d: "Kalçanın yan kaslarını çalıştırır; diz ve kalça dengesi için temel güçlendirme.",
+  s: ["Yan yat, kalçalar ve dizler yaklaşık 45° bükük, ayaklar üst üste; başının altına kolun ya da yastık koy.", "Ayakları ayırmadan üstteki dizi tavana doğru aç; kalçan geriye yatmasın.", "1 sn tut, yavaşça kapat. Setin sonunda taraf değiştir."], i: ["Hareket kalçadan gelsin, bel sabit"], h: ["Gövdeyi geriye devirmek", "Beli oynatmak"] });
+x("sidelegraise", { n: "Yan Yatarak Bacak Kaldırma", en: "Side-lying hip abduction", c: "alt", pat: "prehab_knee", lv: "1-3", t: "r", pr: 3, uni: true,
+  d: "Kalçanın yan kasları: yürürken ve tek ayak üstünde dengeyi taşır. Aletsiz ve yumuşak.",
+  s: ["Yan yat; alttaki bacak hafif bükük, üstteki bacak düz ve gövdeyle aynı hizada.", "Üstteki bacağı ayak ucu öne bakarken yana doğru kaldır (kalça hizasından fazla değil).", "2-3 sn'de indir. Taraf değiştir."], i: ["Ayak ucu öne baksın"], h: ["Bacağı öne savurmak", "Gövdeyi geriye yatırmak"] });
+x("latlunge", { n: "Yana Hamle", en: "Lateral lunge", c: "alt", pat: "lunge", eq: "none|db|kb", lv: "1-3", st: "knee:2", t: "w", pr: 4, uni: true,
+  d: "Kalçayı yana doğru yükler; iç bacak ve kalçayı çalıştırır. Öne ve geriye hamlelerin yapmadığı yönde hareket.",
+  s: ["Ayaklar kalça genişliğinde dur; ağırlık varsa göğsünde tut.", "Bir ayağınla yana geniş adım at; kalçanı geriye ve o tarafa iterek o dizi bük, diğer bacak düz kalsın.", "Ayak tabanı yerde, diz ayak ucuyla aynı yöne baksın; rahat olduğun derinliğe in.", "O ayağı iterek başa dön; setin sonunda taraf değiştir."], i: ["Gövde dik, bakış ileri"], h: ["Dizin içe çökmesi", "Topuğun kalkması"] });
+x("sumosquat", { n: "Geniş Duruşlu Squat", en: "Sumo squat", c: "alt", pat: "squat", eq: "none|db|kb", lv: "1-3", st: "knee:1,hip:1", t: "w", pr: 4,
+  d: "Ayaklar geniş, uçlar dışa: iç bacak ve kalçayı daha çok yükler; gövde dik kaldığı için bele dostça.",
+  s: ["Ayaklar omuzdan belirgin geniş, ayak uçları 30-45° dışa; ağırlık varsa göğüs önünde iki elle tut.", "Dizlerini ayak uçları yönünde dışa iterek kalçanı aşağı bırak; gövde dik.", "Uyluklar yere paralele gelince dur; topuklardan iterek kalk."], h: ["Dizlerin içe çökmesi", "Topukların kalkması"] });
+x("stepdown", { n: "Basamaktan Yavaş İniş", en: "Eccentric step-down", c: "alt", pat: "lunge", eq: "box|stairs", lv: "1-2", st: "knee:1", t: "r", pr: 3, uni: true,
+  d: "Tek bacakla inişi kontrol etmeyi öğretir; diz sağlığı ve merdiven inişi için. Alçak basamakla (10-20 cm) başla.",
+  s: ["Alçak bir basamağın kenarında tek ayak üstünde dur, diğer ayak havada; gerekirse duvara ya da tırabzana tutun.", "Üstteki dizi bükerek diğer ayağın topuğunu 3 saniyede yere indir; hafifçe dokun.", "Aynı bacakla kalkıp başa dön; setin sonunda taraf değiştir."], i: ["Diz ayak ucu yönünde"], h: ["Dizin içe çökmesi", "Yere çökmek"] });
+x("latstepup", { n: "Yan Basamak Çıkışı", en: "Lateral step-up", c: "alt", pat: "lunge", eq: "box|bench", lv: "1-3", st: "knee:2", t: "r", pr: 4, uni: true,
+  d: "Kutunun yanında durarak çıkış: kalçanın yan kasları ve dizler birlikte çalışır.",
+  s: ["Kutunun (ya da sehpanın) yanında dur; kutuya yakın ayağını üstüne koy, diğer ayak yerde.", "Üstteki bacakla iterek tamamen dikleş; yerdeki ayakla itme.", "Kontrollü in; setin sonunda taraf değiştir."], h: ["Yerdeki ayakla sıçrayıp itmek", "Dizin içe çökmesi"] });
+x("revcrunch", { n: "Ters Mekik", en: "Reverse crunch", c: "core", pat: "core", lv: "1-2", t: "r", pr: 3,
+  d: "Alt karın; boyun yüklenmez.",
+  s: ["Sırtüstü yat, kollar yanda, dizler 90° bükük ve kalçanın üstünde.", "Karnını sıkarak kalçanı yerden birkaç cm kaldır; dizler göğse yaklaşır.", "Savurmadan 3 sn'de indir; bel yerde kalsın."], i: ["Hareket karından başlasın"], h: ["Bacakları savurmak", "Belin yerden kalkması"] });
+x("bearhold", { n: "Ayı Duruşu Tutuşu", en: "Bear hold", c: "core", pat: "core", lv: "1-2", st: "wrist:1,shoulder:1", t: "s", pr: 3,
+  d: "Plank'ten kolay, gövdeyi sıkı tutmayı öğreten başlangıç hareketi: dört ayakta dizler yerden kalkık.",
+  s: ["Dört ayak pozisyonu: eller omuz altında, dizler kalça altında.", "Karnını sık, dizlerini yerden 2-3 cm kaldır; sırt düz, boyun omurgayla aynı hizada.", "Süre boyunca nefes alıp vererek tut."], h: ["Kalçayı yukarı kaldırmak", "Beli çukurlaştırmak"] });
+x("wallangel", { n: "Duvar Meleği", en: "Wall angel", c: "isinma", pat: "prehab_sh,warm_up_upper", lv: "1-3", st: "shoulder:1", t: "r", pr: 4,
+  d: "Göğüs omurgasının ve kürek kemiğinin hareketini açar; duruş ve omuz sağlığı.",
+  s: ["Sırtını, kalçanı ve başının arkasını duvara yasla; ayaklar duvardan bir adım ileride.", "Kollar yanda, dirsekler 90° bükük; kollarını (olabildiğince) duvara değdir.", "Kolları sırtın duvardan ayrılmadan yukarı kaydır, sonra aşağı indir; bel duvara yakın kalsın."], h: ["Belin duvardan ayrılması", "Omuzları kulağa çekmek"],
+  inj: { shoulder: "Kollar duvara değmiyorsa daha az yükselt; ağrısız aralıkta çalış." } });
+x("bridgemarch", { n: "Köprüde Adım Atma", en: "Glute bridge march", c: "alt", pat: "hinge", lv: "1-3", t: "r", pr: 3, uni: true,
+  d: "Kalça köprüsünde tek ayağı kaldırarak kalça ve gövde dengesini zorlar.",
+  s: ["Kalça köprüsü pozisyonunda kalçanı kaldır ve sabit tut.", "Kalçan düşmeden bir dizini göğse doğru kaldır, yavaşça yere bırak.", "Diğer bacakla tekrarla; kalçalar yere paralel kalsın."], h: ["Kalçanın yana çökmesi", "Belden kavis yapmak"] });
+x("benchthrust", { n: "Sehpaya Yaslanarak Kalça İtişi (Vücut Ağırlığıyla)", en: "Bodyweight hip thrust", c: "alt", pat: "hinge", eq: "bench|box", lv: "1-2", t: "r", pr: 4,
+  d: "Sırt sehpaya (ya da sağlam kutuya) dayalı kalça köprüsü; yerdeki köprüden daha geniş hareket, aletsiz kalça kuvveti.",
+  s: ["Sırtının üst kısmını sehpaya yasla (sehpa kaymasın), ayaklar yerde, dizler bükük.", "Topuklardan iterek gövde ile uyluk düz çizgi olana kadar kalk.", "Tepede 1-2 sn sık, kontrollü in."], h: ["Belden kavis yapmak", "Sehpanın kayması"] });
+x("stepjack", { n: "Yan Adım Açma Kapama", en: "Step jacks (low-impact jumping jack)", c: "kondisyon", pat: "warm_cardio,cond", lv: "1-3", imp: 0, t: "x", pr: 2,
+  d: "Açma kapama sıçramasının sıçramasız hali: sessiz ve eklem dostu kondisyon ve ısınma.",
+  s: ["Ayaklar bitişik, kollar yanda.", "Bir ayağınla yana adım at, aynı anda kolları baş üstüne kaldır.", "Ayağı geri getirip kolları indir; diğer tarafla devam et."], i: ["Ritmi koru, nefesini tutma"], h: ["Öne eğilmek"] });
+x("bentarmhang", { n: "Bükülü Kol Asılma", en: "Flexed-arm hang", c: "amut", pat: "vpull", eq: "pullbar", lv: "1-2", st: "shoulder:1,elbow:1", t: "s", pr: 3,
+  d: "Barfikse hazırlık: çene bar hizasında kalarak çekiş kuvvetini tutuşla geliştirir.",
+  s: ["Bara omuz genişliğinde tut; bir basamak ya da sandalyeyle çeneni barın üstüne getir.", "Dirsekler bükük, çene bar hizasında ya da üstünde, omuzlar kulaklardan uzak; süre boyunca tut.", "Süre bitince 3-5 sn'de kollarını yavaşça uzat; kendini bırakma."], h: ["Omuzları kulağa çekmek", "Yere sertçe düşmek"] });
+x("bandpullthru", { n: "Bantla Pull-Through", en: "Band pull-through", c: "alt", pat: "hinge", eq: "band+anchor", lv: "1-2", st: "back:1", t: "r", pr: 3,
+  d: "Bantla kalça menteşesi: kalça ve arka bacak; belini yüklemeden hareketi öğretir.",
+  s: ["Bandı alçak, sağlam bir yere bağla; ona sırtını dön, bandı bacaklarının arasından geçirip iki elle tut ve birkaç adım uzaklaş.", "Dizler hafif bükük, kalçanı geri iterek öne eğil; eller bacak arasında.", "Kalçanı öne iterek ve kalçanı sıkarak dikleş; kollar yalnız taşır."], h: ["Beli yuvarlamak", "Squat gibi çökmek"] });
+x("bandstraightarm", { n: "Bantla Düz Kol Aşağı Çekiş", en: "Band straight-arm pulldown", c: "ust", pat: "vpull", eq: "band+anchor|band+pullbar", lv: "1-3", st: "shoulder:1", t: "r", pr: 3,
+  d: "Kanat (lat) kasına odaklanan, dirseği bükmeden aşağı çekiş.",
+  s: ["Bandı baş üstünde sağlam bir yere ya da barfiks demirine bağla; yüzün banda dönük, hafif öne eğik, kollar düz.", "Kolları bükmeden bandı kalçalarına doğru çek; kanatlarının sıkıldığını hisset.", "Yavaşça başa dön."], h: ["Dirsekleri bükmek", "Gövdeyi sallamak"] });
+// Dambıl / kettlebell
+x("hammercurl", { n: "Çekiç Pazı Bükme", en: "Hammer curl", c: "ust", pat: "arm_flex", eq: "db", lv: "1-3", st: "elbow:1", t: "w", pr: 4,
+  d: "Avuçlar birbirine bakarak: pazı ve önkolun üst kısmı; bilek ve dirseğe normal pazı bükmeden daha rahat gelebilir.",
+  s: ["Dik dur, dambıllar yanda, avuçlar birbirine bakıyor.", "Dirsekler gövdede sabit, dambılları omuzlara doğru kaldır; avuç yönü değişmesin.", "2-3 saniyede yavaşça indir."], h: ["Gövdeyi sallamak", "Dirsekleri öne kaçırmak"] });
+x("dbkickback", { n: "Dambılla Arka Kol Geriye Uzatma", en: "Dumbbell triceps kickback", c: "ust", pat: "arm_ext", eq: "db", lv: "1-3", st: "elbow:1,back:1", t: "w", pr: 4, uni: true,
+  d: "Arka kol (triceps) izole hareketi; hafif dambılla yapılır.",
+  s: ["Bir elinle sehpaya ya da dizine dayan, sırt düz, gövde yere yakın paralel; dambıllı kolun dirseği 90° bükük ve gövdeye yapışık.", "Dirseği sabit tutarak kolu geriye doğru düzleştir; üstte 1 sn sık.", "Yavaşça başa dön; setin sonunda taraf değiştir."], h: ["Dirseği düşürmek", "Dambılı savurmak"] });
+x("kbsumodl", { n: "Kettlebell ile Sumo Deadlift", en: "Kettlebell sumo deadlift", c: "alt", pat: "hinge", eq: "kb", lv: "1-2", st: "back:1,knee:1", t: "w", pr: 5,
+  d: "Yerdeki kettlebell'i iki ayağın arasından kaldırmak: deadlift hareketini öğrenmenin güvenli yolu; gövde dik kaldığı için bele dostça.",
+  s: ["Ayaklar omuzdan geniş, uçlar dışa; kettlebell iki ayağın arasında yerde.", "Kalçanı geri it, dizleri dışa aç; sırt düz, göğüs yukarıda; kulpu iki elle kavra.", "Yeri iterek dikleş; kettlebell bacaklarının arasında yükselir, üstte kalçanı sık.", "Aynı yoldan kontrollü indir."], h: ["Sırtı yuvarlamak", "Kolla çekmek"] });
+x("dbdl", { n: "Dambıllarla Yerden Deadlift", en: "Dumbbell deadlift", c: "alt", pat: "hinge", eq: "db", lv: "1-3", st: "back:2,hip:1", t: "w", pr: 4,
+  d: "Barın olmadığı yerde yerden kaldırış: iki dambılla kalça menteşesi ve tüm arka zincir.",
+  s: ["Dambıllar ayaklarının yanında yerde, ayaklar kalça genişliğinde.", "Kalçanı geri iterek eğil, sırt düz; dambılları yanlarında kavra.", "Göğüs yukarı, karın sıkı; yeri iterek dikleş, dambıllar bacaklarına yakın yükselsin.", "Aynı yoldan kontrollü indir."], h: ["Beli yuvarlamak", "Dambılları vücuttan uzağa taşımak"],
+  inj: { back: "Bel sorununda hafif başla; sırtı yuvarlamadan inebildiğin yere kadar in." } });
+x("kbrow", { n: "Kettlebell Tek Kol Kürek", en: "Single-arm kettlebell row", c: "ust", pat: "hpull", eq: "kb", lv: "1-3", st: "back:1", t: "w", pr: 6, uni: true,
+  d: "Dambıl yoksa tek kol sırt çekişi: sırt kalınlığı ve sol-sağ dengesi.",
+  s: ["Boş elini sehpaya ya da öndeki dizine daya, sırt düz; kettlebell'i yerden tek elle kavra.", "Kettlebell'i kalçana doğru çek, dirsek gövdeye yakın.", "Aşağıda kürek kemiğinin öne uzanmasına izin ver; setin sonunda taraf değiştir."], h: ["Gövdeyi döndürüp savurmak"] });
+// Ayarlanabilir (eğimli) sehpa
+x("dbincline", { n: "Eğimli Dambıl Press", en: "Incline dumbbell press", c: "ust", pat: "hpush", eq: "db+incbench", lv: "1-3", st: "shoulder:1", t: "w", pr: 7,
+  d: "Sehpa eğimli: göğsün üst kısmı ve omuz önü daha çok çalışır.",
+  s: ["Sehpayı 30° civarı eğime ayarla, sırtın dayalı yat; dambıllar omuz üstünde.", "Dirsekleri gövdeye ~45° tutarak dambılları yukarı it.", "Kontrollü olarak göğüs hizasına indir."], i: ["Eğim 30-45°"], h: ["Dirsekleri yana açmak", "Dambılları sektirmek"] });
+x("inclinecurl", { n: "Eğimli Sehpada Dambıl Pazı", en: "Incline dumbbell curl", c: "ust", pat: "arm_flex", len: "uzun", eq: "db+incbench", lv: "1-3", st: "elbow:1", t: "w", pr: 5,
+  d: "Kollar gövdenin gerisinde sarkar: pazı uzamış pozisyonda çalışır.",
+  s: ["Sehpayı 45-60° eğime ayarla, sırtın dayalı otur; kollar yanlarda aşağı sarkıyor.", "Dirsekleri öne taşımadan dambılları omuza kaldır.", "2-3 sn'de kollar tamamen uzayana kadar indir."], h: ["Omuzları öne çıkarmak", "Dirsekleri öne kaçırmak"] });
+x("chestrow", { n: "Eğimli Sehpada Göğüs Destekli Kürek", en: "Chest-supported dumbbell row", c: "ust", pat: "hpull", eq: "db+incbench", lv: "1-3", t: "w", pr: 7,
+  d: "Göğüs sehpaya dayalı: bel yüklenmez, sırt çekişi temiz yapılır; bel hassasiyeti olanlar için uygun.",
+  s: ["Sehpayı 30-45° eğime ayarla, göğsünü sehpaya yaslayıp yüzüstü uzan; dambıllar aşağı sarkıyor.", "Dirsekleri kalçana doğru çek, kürek kemiklerini sık.", "Yavaşça uzat."], h: ["Omuzları kulağa çekmek", "Başı kaldırmak"] });
+// Mini bant
+x("bandlateralwalk", { n: "Mini Bantla Yana Yürüyüş", en: "Mini-band lateral walk", c: "alt", pat: "prehab_knee", eq: "miniband", lv: "1-3", st: "knee:1", t: "r", pr: 5, uni: true,
+  d: "Kalçanın yan kaslarını yürüyerek çalıştırır; diz dengesi.",
+  s: ["Mini bandı dizlerinin hemen üstüne (ya da ayak bileklerine) geçir; ayaklar omuz genişliğinde, dizler hafif bükük.", "Bant gergin kalacak şekilde yana adım at; ayak uçları öne baksın.", "Bir yöne sayıyı tamamla, sonra aynı sayıda geri dön."], h: ["Dizlerin içe çökmesi", "Gövdeyi yana eğmek"] });
+x("minibandsquat", { n: "Mini Bantlı Squat", en: "Mini-band squat", c: "alt", pat: "squat", eq: "miniband", lv: "1-2", st: "knee:1", t: "r", pr: 5.5,
+  d: "Dizlerin üstündeki bant, dizleri dışa itmeyi öğretir; kalçanın dış kasları devrede kalır.",
+  s: ["Mini bandı dizlerinin hemen üstüne geçir, ayaklar omuz genişliğinde.", "Dizlerini banda karşı dışa iterek kalçanı geri ve aşağı bırak.", "Dizler ayak uçları hizasında kalsın; topuklardan iterek kalk."], h: ["Dizlerin içe çökmesi"] });
+// Tüp (kulplu direnç lastiği)
+x("tuberow", { n: "Tüple Oturarak Kürek", en: "Seated tube row", c: "ust", pat: "hpull", eq: "tube", lv: "1-2", t: "r", pr: 5,
+  d: "Yerde otururken lastikle sırt çekişi; bağlama yeri gerekmez.",
+  s: ["Yere otur, bacaklar önde hafif bükük; lastiğin ortasını ayak tabanlarına dola, kulpları tut.", "Sırt dik, kollar uzun; gerilimi hisset.", "Dirsekleri geriye çekerek kürek kemiklerini sık; yavaşça bırak."], h: ["Sırtı yuvarlamak", "Omuzları kulağa çekmek"] });
+x("tubechest", { n: "Tüple Göğüs İtişi", en: "Tube chest press", c: "ust", pat: "hpush", eq: "tube", lv: "1-2", st: "shoulder:1", t: "r", pr: 5,
+  d: "Lastiğin ortası sırtından dolanır; ayakta göğüs itişi. Bağlama yeri gerekmez.",
+  s: ["Lastiği sırtının arkasından (kürek kemikleri hizasından) dola; kulpları göğüs hizasında tut, ayaklar bir adım önde-arkada.", "Kolları öne iterek düzleştir.", "Yavaşça başa dön."], h: ["Omuzları kulağa çekmek", "Gövdeyi öne savurmak"] });
+x("tubecurl", { n: "Tüple Pazı Bükme", en: "Tube biceps curl", c: "ust", pat: "arm_flex", eq: "tube", lv: "1-3", st: "elbow:1", t: "r", pr: 3,
+  d: "Lastiğin ortasına basarak pazı bükme.",
+  s: ["Lastiğin ortasına iki ayakla bas, kulpları avuçlar öne bakarak tut.", "Dirsekler sabit, kulpları omuza kaldır.", "Yavaşça indir."], h: ["Gövdeyi sallamak"] });
+// Jimnastik topu
+x("swissbridge", { n: "Jimnastik Topunda Bacak Bükme", en: "Stability-ball hamstring curl", c: "alt", pat: "hinge", eq: "swissball", lv: "2-3", st: "knee:1", t: "r", pr: 5,
+  d: "Arka bacak ve kalça; top kaydığı için denge de çalışır.",
+  s: ["Sırtüstü yat, topuklar topun üstünde, kollar yanda; kalçanı köprüde kaldır.", "Topuklarla topu kalçana doğru yuvarla; kalça yüksekte kalsın.", "Yavaşça uzat."], h: ["Kalçanın düşmesi"] });
+x("swisswallsquat", { n: "Top ve Duvar Arasında Squat", en: "Stability-ball wall squat", c: "alt", pat: "squat", eq: "swissball", lv: "1-2", st: "knee:1", t: "r", pr: 5.5,
+  d: "Top sırtı destekler ve yönlendirir: yeni başlayan ya da diz ve bel hassasiyeti olanlar için squat.",
+  s: ["Topu bel hizasında sırtınla duvar arasına yerleştir; ayaklar omuz genişliğinde, topun biraz önünde.", "Top sırtında yuvarlanırken kalçanı aşağı bırak; uyluklar yere paralele gelince dur.", "Topuklardan iterek kalk."], h: ["Ayakları çok yakın koymak", "Dizlerin içe çökmesi"] });
+x("swissrollout", { n: "Jimnastik Topuyla Öne Kayma", en: "Stability-ball rollout", c: "core", pat: "core", eq: "swissball", lv: "1-3", st: "shoulder:1,back:2", t: "r", pr: 6,
+  d: "Karın ve gövde; beli sabit tutarak öne uzanmayı öğretir.",
+  s: ["Dizlerinin üstüne çök (altına havlu koy), önkollar topun üstünde.", "Karnını sıkıp topu öne doğru yuvarla; gövde dizden başa düz kalsın.", "Bel çukurlaşmadan gidebildiğin yere kadar git, karnınla geri çek."], i: ["Kısa mesafeyle başla"], h: ["Beli çukurlaştırmak"] });
+x("swisscrunch", { n: "Jimnastik Topunda Mekik", en: "Stability-ball crunch", c: "core", pat: "core", eq: "swissball", lv: "1-3", st: "back:1", t: "r", pr: 4,
+  d: "Topun şekli hareket açıklığını artırır; karın kasları.",
+  s: ["Topun üstüne sırtının alt-orta kısmı dayalı yat; ayaklar yerde, dizler 90°, eller göğüste.", "Karnını sıkarak omuzlarını birkaç cm kaldır; bel top üstünde kalsın.", "Yavaşça in."], h: ["Boynu çekmek", "Hızla savurmak"] });
+x("swissbackext", { n: "Jimnastik Topunda Sırt Uzatma", en: "Stability-ball back extension", c: "core", pat: "core,prehab_back", eq: "swissball", lv: "1-2", st: "back:2", t: "r", pr: 4,
+  d: "Sırt ve kalçanın uzatıcı kasları: duruş ve bel dayanıklılığı.",
+  s: ["Karnın topun üstünde yüzüstü uzan, ayak uçları yerde, bacaklar hafif açık; eller göğüste.", "Gövdeni baştan kalçaya düz bir çizgi olana kadar kaldır; fazla kavis yapma.", "1 sn tut, yavaşça in."], h: ["Belden fazla geriye kavis yapmak", "Başı yukarı kaldırmak"] });
+// Karın tekerleği
+x("abrollout", { n: "Karın Tekeriyle Öne Kayma", en: "Ab wheel rollout (from knees)", c: "core", pat: "core", eq: "abwheel", lv: "2-3", st: "shoulder:1,back:2", t: "r", pr: 7,
+  d: "Güçlü bir karın ve gövde hareketi: dizüstünde, kısa mesafeyle başlanır.",
+  s: ["Dizlerinin altına katlı havlu koy, tekerleği iki elle omuz altında tut.", "Karnını ve kalçanı sıkarak tekeri ileri yuvarla; vücut dizden başa düz kalsın.", "Bel çukurlaşmaya başlamadan dur ve karın gücüyle geri çek."], i: ["Her hafta biraz daha uzağa git"], h: ["Beli çukurlaştırmak", "Kalçayı geride bırakıp sadece kollarla çekmek"] });
+// Köpük rulo
+x("rollthoracic", { n: "Köpük Rulo ile Üst Sırt Açma", en: "Foam roller thoracic extension", c: "esneklik", pat: "mob", eq: "foamroller", lv: "1-3", t: "x", pr: 3,
+  d: "Üst sırtın (göğüs omurgası) geriye açılımı: omuz ve duruş hareketliliği. Ağrı değil, rahat bir baskı hedef.",
+  s: ["Rulo omuz kemiklerinin altında yatay; sırtüstü yat, dizler bükük, eller başın arkasında (boynu destekle).", "Kalçanı hafif kaldır; üst sırtını rulonun üstünde geriye doğru aç, kaburgalar kapalı kalsın.", "Ruloyu 2-3 cm kaydırıp tekrarla; bel bölgesine inme.", "Her noktada 3-5 yavaş nefes al."], h: ["Bel bölgesinde yuvarlamak", "Çenenin göğse düşmesi"] });
+x("rollquad", { n: "Köpük Rulo ile Ön Bacak Yuvarlama", en: "Foam roll quads", c: "esneklik", pat: "mob", eq: "foamroller", lv: "1-3", st: "wrist:1,shoulder:1", t: "x", pr: 3,
+  d: "Uyluk önü (quadriceps) gevşetme; ağrı değil, rahat bir baskı hedef.",
+  s: ["Yüzüstü, önkollar yerde; rulo uyluklarının altında.", "Vücut ağırlığınla ruloyu kalçadan dize doğru yavaşça kaydır.", "Hassas bir nokta bulursan 20-30 sn orada nefes ver; diz kapağına ve eklemlere basma."], h: ["Hızlı yuvarlamak", "Beli çukurlaştırmak"] });
+x("rollcalf", { n: "Köpük Rulo ile Baldır Yuvarlama", en: "Foam roll calves", c: "esneklik", pat: "mob", eq: "foamroller", lv: "1-3", t: "x", pr: 3,
+  d: "Baldır gevşetme; ağrı değil, rahat bir baskı hedef.",
+  s: ["Yere otur, rulo baldırlarının altında, eller arkada; kalçanı yerden kaldır.", "Baldırı dizin altından ayak bileğine doğru yavaşça kaydır; diğer bacağı üstüne koyarak baskıyı artırabilirsin.", "Hassas yerde 20-30 sn bekle."], h: ["Hızlı yuvarlamak", "Ayak bileği eklemine basmak"] });
+x("rollglute", { n: "Köpük Rulo ile Kalça Yuvarlama", en: "Foam roll glutes", c: "esneklik", pat: "mob", eq: "foamroller", lv: "1-3", t: "x", pr: 3, uni: true,
+  d: "Kalça kasları gevşetme; ağrı değil, rahat bir baskı hedef.",
+  s: ["Rulonun üstüne otur; bir ayağın diğer dizinin üstünde (4 şekli), eller arkada.", "Ruloyu kalçanın yan-arka kısmında yavaşça ileri geri kaydır.", "Hassas noktada 20-30 sn bekle; taraf değiştir."], h: ["Bele doğru kaymak"] });
+// Esneme (başlangıç)
+F("kneelhf", "Dizüstü Kalça Önü Esnemesi", "Kneeling hip flexor stretch", "Kalça önü ve ön bacak; oturmaktan kısalan bölge.", ["Bir dizinin altına havlu koy; diğer ayak önde, dizi 90° bükük (hamle pozisyonu).", "Kalçanı hafifçe öne ve aşağı ver, gövde dik; arka kalçanı sık.", "Arka bacağın önünde gerilme hissedince 30-45 sn nefes al; taraf değiştir."], "", { st: "knee:1", uni: true });
+F("hamstr", "Sırtüstü Arka Bacak Esnemesi (Havluyla)", "Supine hamstring stretch (towel)", "Arka bacak.", ["Sırtüstü yat; bir bacağı havluyla ayak tabanından tutup yukarı kaldır, diğer bacak yerde ya da dizi bükük.", "Dizi hafif bükük tut, bacağı kendine doğru yavaşça çek; arka bacakta hafif gerilme olsun.", "30-45 sn nefes al, taraf değiştir."], "", { uni: true });
+F("calfstr", "Duvarda Baldır Esnemesi", "Wall calf stretch", "Baldır ve aşil tendonu.", ["Duvara dön, ellerini duvara koy; bir ayak önde, diğeri bir adım geride düz.", "Arka topuk yerde, ön dizi bükerek kalçanı duvara doğru ver.", "Arka baldırda gerilme hissedince 30-45 sn bekle; taraf değiştir."], "", { uni: true });
+F("quadstr", "Ayakta Ön Bacak Esnemesi", "Standing quad stretch", "Uyluk önü.", ["Bir elinle duvara ya da sandalyeye tutun; bir bacağı arkaya bükerek ayak bileğini kavra.", "Dizleri yan yana tut, kalçanı hafifçe öne ver; belini çukurlaştırma.", "30 sn bekle; taraf değiştir."], "", { st: "knee:1", uni: true });
+F("figure4", "Sırtüstü Kalça Dış Yüzü Esnemesi", "Supine figure-4 stretch", "Kalça dış yüzü ve derin kalça kasları.", ["Sırtüstü yat, dizler bükük, ayaklar yerde.", "Bir ayak bileğini karşı dizin üstüne koy (4 şekli).", "Karşı bacağın uyluğunu iki elle kendine doğru çek; kalça dışında gerilme hisset.", "30-45 sn nefes al; taraf değiştir."], "", { st: "knee:1", uni: true });
+F("tricepstr", "Baş Üstü Arka Kol Esnemesi", "Overhead triceps stretch", "Arka kol ve omuz arkası.", ["Ayakta ya da otururken bir kolunu baş üstüne kaldır, dirseği bük; elin sırtına doğru insin.", "Diğer elinle dirseği nazikçe başın arkasına doğru it.", "20-30 sn bekle; taraf değiştir."], "", { st: "shoulder:1", uni: true });
+// Paralet
+x("paralettepush", { n: "Paraletle Derin Şınav", en: "Parallette push-up", c: "ust", pat: "hpush", eq: "pbar", lv: "2-3", st: "wrist:1,shoulder:2", t: "r", pr: 6,
+  d: "Eller nötr (avuçlar içe) tutuşta: bilek düz kalır; göğsü el seviyesinin altına indirmek hareket genişliğini artırır.",
+  s: ["Paralet çiftini omuz genişliğinde yerleştir; kulplardan tut, vücut baştan topuğa düz.", "Dirsekleri gövdeye yakın (~45°) bükerek göğsünü paraletlerin biraz altına indir.", "İterek kalk; kalça düşmesin."], h: ["Kalçanın düşmesi", "Omuzların öne düşmesi"] });
+x("tucklsit", { n: "Dizler Bükük L-Oturuş", en: "Tuck L-sit", c: "core", pat: "core", eq: "pbar|dip", lv: "2-3", st: "wrist:2,shoulder:1", t: "s", pr: 3,
+  d: "Kalistenik gövde ve omuz bastırma kuvveti: L-oturuşa hazırlık.",
+  s: ["Paraletlerin ya da paralel barın üstünde kollar düz; ellerinle iterek vücudu kaldır, omuzlar kulaklardan uzak.", "Dizleri göğse çekili tut (ayaklar yerden kalkık), gövde dik.", "Süre boyunca tut; omuzlar kulağa çıkmasın."], h: ["Omuzları kulağa çekmek", "Kollarını bükmek"] });
+// Halka / TRX
+x("ringpush", { n: "Halkada Şınav", en: "Ring push-up", c: "ust", pat: "hpush", eq: "rings", lv: "2-3", st: "wrist:1,shoulder:2", t: "r", pr: 6.5,
+  d: "Halkalar kaydığı için omuz ve gövde kasları daha çok çalışır; yükseltince (ayakları öne alınca) kolaylaşır.",
+  s: ["Halkaları (askıyı) göğüs ile bel arası yüksekliğe ayarla, ellerinle tut; vücut baştan topuğa düz.", "Dirsekler ~45°, göğsünü ellerinin arasına indir; halkalar dışa açılmasın.", "İt ve halkaları sabit tut."], h: ["Kalçanın düşmesi", "Halkaların dışa açılması"] });
+x("trxsquat", { n: "Askıda Destekli Squat", en: "Suspension-assisted squat", c: "alt", pat: "squat", eq: "rings", lv: "1-2", st: "knee:1", t: "r", pr: 5,
+  d: "Askı destek verir: denge ve diz / bel hassasiyetinde derin squat öğrenmek için.",
+  s: ["Askının kulplarını iki elle tut, kollar uzun ve ipler gergin; ayaklar omuz genişliğinde.", "Kalçanı geri ve aşağı bırak; ipler gergin kalsın.", "Topuklardan iterek kalk; kollarla fazla çekme."], h: ["Kollarla yukarı çekilmek", "Dizlerin içe çökmesi"] });
+x("trxsplit", { n: "Askıda Destekli Hamle", en: "Suspension-assisted split squat", c: "alt", pat: "lunge", eq: "rings", lv: "1-2", st: "knee:2", t: "r", pr: 5, uni: true,
+  d: "Tek bacak hamlesini denge desteğiyle öğrenmek için.",
+  s: ["Askının kulplarını iki elle tut; bir ayak önde, diğeri geride, uzun adım duruşu.", "Arka dizi yere yaklaştırarak in; işi ön bacak yapsın, askıdan yalnız denge için tutun.", "Ön topuktan iterek kalk; setin sonunda taraf değiştir."], h: ["Askıdan çekerek kalkmak"] });
+x("trxcurl", { n: "Askıyla Pazı Bükme", en: "Suspension biceps curl", c: "ust", pat: "arm_flex", eq: "rings", lv: "1-3", st: "elbow:1", t: "r", pr: 3,
+  d: "Vücut ağırlığıyla pazı: ayakları askıya yaklaştırdıkça zorlaşır.",
+  s: ["Kulpları avuçlar yüzüne bakacak şekilde tut, geriye doğru yaslan; kollar uzun.", "Dirsekler omuz hizasında sabit, kulpları alnına doğru çek.", "Yavaşça uzat."], h: ["Kalçayı düşürmek"] });
+x("trxhamcurl", { n: "Askıda Bacak Bükme", en: "Suspension hamstring curl", c: "alt", pat: "hinge", eq: "rings", lv: "2-3", st: "knee:1", t: "r", pr: 5,
+  d: "Arka bacak ve kalça; ayaklar askıda olduğu için denge de gerekir.",
+  s: ["Sırtüstü yat, topukların askı kayışlarında (ya da kulplarda), kalçanı köprüde kaldır.", "Kalçan yüksekte kalarak topukları kalçana doğru çek.", "Yavaşça uzat."], h: ["Kalçanın düşmesi"] });
+// Bar ve plaka
+x("trapdl", { mx: 8, n: "Trap Bar ile Deadlift", en: "Trap bar (hex bar) deadlift", c: "alt", pat: "hinge", eq: "trapbar", lv: "1-3", st: "back:2,knee:1", t: "w", pr: 10,
+  d: "Altıgen barın içinde durup kaldırırsın: yük vücudunla aynı hizada, gövde daha dik kalır; deadlift öğrenmenin güvenli yollarından.",
+  s: ["Barın ortasına gir, ayaklar kalça genişliğinde; iki yandaki kulpları kavra.", "Kalçanı geri it, dizleri bük; göğüs yukarı, sırt düz, karın sıkı.", "Yeri iterek dikleş, kalçanı ve dizleri birlikte aç.", "Aynı yoldan kontrollü indir; barı yere çarpma."], h: ["Beli yuvarlamak", "Kalçayı önce kaldırmak"],
+  inj: { back: "Bel sorunu varsa önce hafif ve teknik odaklı çalış." } });
+x("sumodl", { mx: 8, n: "Sumo Deadlift", en: "Sumo deadlift", c: "alt", pat: "hinge", eq: "barbell", lv: "2-3", st: "back:2,hip:1,knee:1", t: "w", pr: 6,
+  d: "Geniş duruşlu deadlift: gövde daha dik, iç bacak ve kalça daha çok devrede.",
+  s: ["Ayaklar omuzdan çok geniş, uçlar dışa; bar ayak ortasının üstünde, kulpları dizlerinin arasından kavra.", "Kalçanı aşağı bırak, dizleri dışa it; göğüs yukarı, sırt düz, karın sıkı.", "Yeri iterek kalk; bar bacağına yakın yükselsin.", "Aynı yoldan kontrollü indir."], h: ["Sırtı yuvarlamak", "Dizlerin içe çökmesi"],
+  inj: { back: "Bel sorunu varsa önce RDL ve kalça köprüsüyle başla." } });
+// Smith makinesi
+x("smithsquat", { n: "Smith Makinesinde Squat", en: "Smith machine squat", c: "alt", pat: "squat", eq: "smith", lv: "1-3", st: "knee:2,back:1", t: "w", pr: 8.5,
+  d: "Bar raylarda kayar: denge gerekmez; squat sehpası yoksa güvenli seçenek. Ayaklar barın biraz önünde durur.",
+  s: ["Barı üst sırtına al, ayaklar omuz genişliğinde ve barın 20-30 cm önünde; güvenlik kancalarını inebileceğin derinliğin altına ayarla.", "Kalçanı aşağı ve hafif geri bırak, uyluklar paralele gelince dur.", "Ayak ortasından iterek kalk; bitince barı kancaya yerleştir."], h: ["Ayakları çok geriye koymak (dizler öne kayar)", "Topukların kalkması"] });
+x("smithbench", { n: "Smith Makinesinde Bench Press", en: "Smith machine bench press", c: "ust", pat: "hpush", eq: "smith+bench", lv: "1-3", st: "shoulder:2", t: "w", pr: 8.5,
+  d: "Rayda bench press: bar sabit yolda gider, yardımcıya az ihtiyaç olur.",
+  s: ["Sehpayı barın altına, bar göğsünün alt kısmı hizasına gelecek şekilde yerleştir.", "Barı omuzdan biraz geniş tut, kilidi çevir; kürek kemiklerini sık.", "Göğsünün alt kısmına indir, it; bitince barı kancaya yerleştir."], h: ["Kalçayı kaldırmak", "Barı göğüste sektirmek"] });
+x("smithohp", { n: "Smith Makinesinde Omuz Press", en: "Smith machine shoulder press", c: "ust", pat: "vpush", eq: "smith", lv: "1-3", st: "shoulder:2,back:1", t: "w", pr: 6,
+  d: "Rayda baş üstü itiş: ayakta, karın ve kalça sıkı.",
+  s: ["Barı omuz hizasına (köprücük kemiğinin önüne) ayarla, ayaklar omuz genişliğinde.", "Karnını sık, barı baş üstüne it.", "Kontrollü indir; bitince barı kancaya yerleştir."], h: ["Belden geriye yaslanmak"] });
+// Kablo
+x("cablepullthru", { n: "Kabloyla Pull-Through", en: "Cable pull-through", c: "alt", pat: "hinge", eq: "cable", lv: "1-3", st: "back:1", t: "w", pr: 6,
+  d: "Kalça menteşesini yüklü öğrenmenin bele dost yolu: kalça ve arka bacak.",
+  s: ["Makarayı en alta al, halatı bacaklarının arasından tut; makaraya sırtını dön ve birkaç adım uzaklaş.", "Dizler hafif bükük, kalçanı geri iterek öne eğil; eller bacak arasında.", "Kalçanı öne iterek ve sıkarak dikleş; kollar yalnız taşır."], h: ["Beli yuvarlamak", "Kolla çekmek"] });
+x("cablecrunch", { n: "Kabloyla Karın Bükme", en: "Cable crunch", c: "core", pat: "core", eq: "cable", lv: "2-3", st: "back:1", t: "w", pr: 3,
+  d: "Ağırlıklı karın hareketi: kablo yükü gövde bükülürken sabit tutar.",
+  s: ["Makarayı en üste al, halatı iki elle başının iki yanında tut; makaraya sırtını dönüp dizlerinin üstüne çök (altına havlu).", "Kalçan sabit, omurgayı yuvarlayarak dirsekleri dizlerine yaklaştır.", "Kontrollü başa dön; hareket kollardan değil karından gelsin."], h: ["Kalçayı geri oturtup çekmek", "Aşırı ağır seçmek"] });
+x("cableone", { n: "Tek Kol Kablo Göğüs İtişi", en: "Standing single-arm cable press", c: "ust", pat: "hpush", eq: "cable", lv: "1-3", st: "shoulder:1", t: "w", pr: 6, uni: true,
+  d: "Ayakta tek kolla itiş: göğüs, omuz önü ve dönmeye direnen gövde kasları.",
+  s: ["Makarayı göğüs hizasına al, ona sırtını dön; tutacağı bir elle tut, ayaklar yarım adım önde-arkada.", "Gövde dönmeden kolu öne doğru düzleştir; karnını sık.", "Yavaşça başa dön; setin sonunda taraf değiştir."], h: ["Gövdeyi döndürmek", "Omuzu öne düşürmek"] });
+// Makineler
+x("pecdeck", { n: "Kelebek Makinesi", en: "Pec deck (chest fly machine)", c: "ust", pat: "hpush", eq: "pecdeck", lv: "1-3", st: "shoulder:1", t: "w", pr: 3,
+  d: "Göğüs için izole açma-kapama hareketi; makine yolu belirler.",
+  s: ["Sırtını dayayıp otur; tutamakları göğüs hizasına ayarla, dirsekler hafif bükük.", "Kolları önde birleştirecek şekilde kontrollü kapat.", "Yavaşça aç; dirsekler gövde çizgisinin gerisine geçmesin."], h: ["Çok geriye açmak (omuz önü zorlanır)", "Ağırlığı savurmak"] });
+x("rowmach", { n: "Göğüs Destekli Kürek Makinesi", en: "Chest-supported row machine", c: "ust", pat: "hpull", eq: "rowmach", lv: "1-3", t: "w", pr: 7.5,
+  d: "Makinede, göğüs pede dayalı sırt çekişi: bel yüklenmez.",
+  s: ["Göğsünü pede yasla, tutamakları kavra; kollar uzun.", "Dirsekleri geriye çek, kürek kemiklerini sık.", "Yavaşça uzat; omuzlar kulağa çıkmasın."], h: ["Omuzları kulağa çekmek", "Gövdeyi geriye savurmak"] });
+x("assistpull", { n: "Yardımlı Barfiks Makinesi", en: "Assisted pull-up machine", c: "amut", pat: "vpull", eq: "assistmach", lv: "1-2", st: "shoulder:1,elbow:1", t: "r", pr: 6,
+  d: "Makine vücut ağırlığının bir kısmını taşır: tam barfikse geçişte tekrar sayısı artırılır, yardım azaltılır.",
+  s: ["Yardım ağırlığını seç (büyük ağırlık = daha çok yardım) ve dizlerini platforma koy.", "Tutamakları omuzdan biraz geniş kavra, kürek kemiklerini aşağı çek.", "Çeneni tutamak seviyesine çek, 3 sn'de in.", "8-12 temiz tekrar olunca yardım ağırlığını bir kademe azalt."], i: ["Kayıt tekrar sayısıyla tutulur"], h: ["Yarım tekrar", "Omuzları kulağa çekmek"] });
+x("abductor", { n: "Kalça Açma Makinesi", en: "Hip abduction machine", c: "alt", pat: "prehab_knee", eq: "hipmach", lv: "1-3", st: "knee:1", t: "w", pr: 3,
+  d: "Kalçanın yan kasları (gluteus medius): diz ve kalça dengesi.",
+  s: ["Makineye otur, dizlerinin dış yüzü pedlere dayalı; sırtın dayalı.", "Dizlerini kontrollü biçimde dışa aç.", "1 sn tut, yavaşça kapat."], h: ["Ağırlığı savurmak", "Kalçayı koltuktan kaldırmak"] });
+x("battlewave", { n: "Savaş İpiyle Dalga", en: "Battle rope waves", c: "kondisyon", pat: "cond", eq: "battle", lv: "1-3", st: "shoulder:1", imp: 0, t: "x", pr: 5,
+  d: "Kollarla ipte dalga yaratarak tüm vücut kondisyonu; iş süresince kalçadan destek alınır. İpin ortası sağlam bir yere bağlı olmalı.",
+  s: ["Ayaklar omuz genişliğinde, dizler hafif bükük; ipin uçlarını iki elle tut.", "Kolları sırayla (ya da birlikte) yukarı-aşağı çırparak ipte dalgalar oluştur.", "İş süresince tempoyu koru, gövde dik kalsın."], h: ["Sırtı yuvarlamak", "Yalnız kolla sallamak"] });
+
 const ROUTINES = {
   A: { name: "Esneklik A · Kalça ve Arka Bacak", dur: "15-18 dk", items: [["f9090", "10 geçiş"], ["couch", "60-90 sn/taraf"], ["pigeon", "60 sn/taraf"], ["deepsq", "2×60 sn"], ["pikefold", "60 sn + 10 yavaş esnetme"], ["frog", "90 sn"], ["butterfly", "60 sn"]] },
   B: { name: "Esneklik B · Omuz, Sırt ve Bilek", dur: "15-20 dk", items: [["bilek", "60 sn"], ["dislo", "2×10"], ["doorpec", "45 sn/taraf"], ["childlat", "45 sn/taraf"], ["thread", "8/taraf"], ["sleeper", "45 sn/taraf (hafif)"], ["passivehang", "3×20-30 sn, 30 sn ara"], ["bridgeF", "3×20 sn, 30 sn ara (seviyene göre)"], ["kedi", "8"]] },
   C: { name: "Esneklik C · Spagat ve Pancake", dur: "15-18 dk", items: [["lizard", "60 sn/taraf"], ["halfsplit", "60 sn/taraf"], ["frontsplit", "60 sn/taraf"], ["cossack", "8/taraf"], ["pancake", "2×60 sn + 10 öne uzanma"], ["wallstraddle", "2-3 dk"]] },
+  D: { name: "Esneklik D · Başlangıç ve Gevşeme", dur: "10-12 dk", items: [["kedi", "8"], ["kneelhf", "45 sn/taraf"], ["hamstr", "45 sn/taraf"], ["quadstr", "30 sn/taraf"], ["calfstr", "30 sn/taraf"], ["figure4", "45 sn/taraf"], ["doorpec", "45 sn"], ["thread", "6/taraf"], ["tricepstr", "20 sn/taraf"]] },
 };
 
 const api = { CATS, EQUIPMENT, JOINTS, EX, ROUTINES };

@@ -3,7 +3,7 @@
 "use strict";
 const LIB = root.LIB || require("./lib.js");
 const EX = LIB.EX;
-const VERSION = 17; // değişince kayıtlı programlar cevaplardan yeniden üretilir
+const VERSION = 18; // değişince kayıtlı programlar cevaplardan yeniden üretilir (18: 2026-12-01 yeni aletler ve 65 yeni hareket)
 
 const DAYS = [
   { k: "pzt", n: "Pazartesi", s: "Pzt" }, { k: "sal", n: "Salı", s: "Sal" }, { k: "car", n: "Çarşamba", s: "Çar" },
@@ -36,18 +36,24 @@ const REP_CAP = 25; // vücut ağırlığıyla itişte tek setteki en fazla tekr
 // ---------------- giriş soruları (bilgi/sorular.md; etkiler bilgi/antrenman-bilimi.md › Giriş soruları) ----------------
 // Hamilelikte sırtüstü / yüzüstü yatılan ve karın içi basıncı artıran yoğun hareketler yok (esneklik rutinleri dahil)
 const PREG_NO = ["hollow", "deadbug", "mcgill", "hkr", "burpee", "sprawl", "mountain", "kbswing", "dbswing", "mbslam", "bikesprint",
-  "floorpress", "dbbench", "bench", "bbskull", "gbridge", "sbridge", "bridge", "dbbridge", "bandbridge", "hipthrust", "slidecurl", "superman", "ytw", "bridgeF", "wallstraddle"];
+  "floorpress", "dbbench", "bench", "bbskull", "gbridge", "sbridge", "bridge", "dbbridge", "bandbridge", "hipthrust", "slidecurl", "superman", "ytw", "bridgeF", "wallstraddle",
+  // 2026-12-01: sırtüstü / yüzüstü yatılan yeni hareketler
+  "revcrunch", "bridgemarch", "benchthrust", "swissbridge", "swisscrunch", "swissbackext", "trxhamcurl", "chestrow", "rollthoracic", "rollquad", "hamstr", "figure4"];
 // Barla öğrenilmesi gereken kaldırışlar: A.lifts'te yoksa Faz 1'de girmez, Faz 2'den itibaren hafif yükle teknik öğrenme (eski cevaplarda hepsi öğrenilmiş sayılır)
-const LIFT_OF = { backsquat: "squat", frontsquat: "squat", zercher: "squat", dl: "dl", bench: "bench", ohp: "ohp" }, ALL_LIFTS = ["squat", "dl", "bench", "ohp"];
+const LIFT_OF = { backsquat: "squat", frontsquat: "squat", zercher: "squat", dl: "dl", sumodl: "dl", bench: "bench", ohp: "ohp" }, ALL_LIFTS = ["squat", "dl", "bench", "ohp"];
 // Kemik erimesi: yük altında omurgayı öne bükme ve döndürme yok
-const FLEX_LOAD = ["hollow", "hkr", "mbslam", "woodchop", "cablechop", "lmrot", "mbrot", "pikefold", "pancake"];
+const FLEX_LOAD = ["hollow", "hkr", "mbslam", "woodchop", "cablechop", "lmrot", "mbrot", "pikefold", "pancake",
+  "revcrunch", "swisscrunch", "cablecrunch", "abrollout", "swissrollout"]; // 2026-12-01: yeni karın bükme / öne kayma hareketleri (varsayım)
 // Doğum sonrası ilk 12 hafta: core yalnız nazik hareketler (POST_CORE dışındaki core kalıbı yok), karın içi basıncı artıran kondisyon yok
 const POST_CORE = ["deadbug", "birddog"], POST_NO = ["mountain", "sprawl", "burpee", "kbswing", "dbswing", "mbslam", "knuckleplank"];
 // "Yere yatıp kalkmak zor" tercihi: yerde yatarak, dizüstü ya da ellerle yere basarak yapılan hareketler
 const FLOOR = ["kedi", "wgs", "bilek", "ytw", "mcgill", "birddog", "superman", "gbridge", "sbridge", "bridge", "dbbridge", "bandbridge", "hipthrust", "slidecurl", "floorpress",
   "pushup", "kpushup", "exppush", "archer", "diamond", "kneepush", "pike", "hspuneg", "wallwalk", "ctw", "kickup", "pikehold", "wallpike", "hollow", "plank", "sideplank", "deadbug",
   "mountain", "knuckleplank", "sprawl", "burpee", "revnordic", "bbskull", "hkpress", "cablepd", "bandpd", "couch", "pigeon", "frog", "butterfly", "childlat", "thread", "sleeper",
-  "bridgeF", "lizard", "halfsplit", "frontsplit", "pancake", "wallstraddle", "f9090"];
+  "bridgeF", "lizard", "halfsplit", "frontsplit", "pancake", "wallstraddle", "f9090",
+  // 2026-12-01: yerde yatarak, dizüstü ya da oturarak yapılan yeni hareketler
+  "clamshell", "sidelegraise", "revcrunch", "bearhold", "bridgemarch", "benchthrust", "swissbridge", "swisscrunch", "swissbackext", "swissrollout", "abrollout", "cablecrunch", "tuberow",
+  "paralettepush", "tucklsit", "ringpush", "trxhamcurl", "rollthoracic", "rollquad", "rollcalf", "rollglute", "kneelhf", "hamstr", "figure4"];
 // Sessiz ortam (apartman, üst kat): sıçrama, ip ve çarpma sesi çıkaran hareketler yok; dışarıda yapılanlar ve sessiz darbeli hareketler serbest
 const QUIET_OK = ["mountain", "exppush", "snap", "wall_drill"];
 const noisy = (e) => e.id === "mbslam" || ((e.imp || 0) >= 1 && !QUIET_OK.includes(e.id) && !e.eq.some((alt) => alt.includes("outdoor")));
@@ -72,6 +78,7 @@ function expandEq(A) {
   const eq = new Set(["none"]), v2 = A.eqV >= 2;
   (A.eq || []).forEach((k) => (k === "gym" ? (v2 ? [] : GYM_EQ) : [k]).forEach((x) => eq.add(x)));
   if (A.place === "spor" && !v2) GYM_DEFAULT.forEach((k) => eq.add(k));
+  if (eq.has("incbench")) eq.add("bench"); // ayarlanabilir sehpa düz de yapılır
   if (A.outdoor) eq.add("outdoor");
   return eq;
 }
@@ -182,7 +189,9 @@ const has = (P, g) => P.goals.includes(g);
 // ---------------- hareket seçimi ----------------
 function eqOK(ex, P) { return ex.eq.some((alt) => alt.every((k) => k === "none" || P.eq.has(k))); }
 // Kilo yazılacak bir yük aleti (dambıl, kettlebell, bar, makine, sağlık topu) var mı? Yoksa hareket vücut ağırlığıyla yapılır, sadece tekrar sorulur.
-const LOAD = new Set(["db", "kb", "barbell", "medball"].concat(GYM_EQ));
+// Yük aleti olan yeni makineler (2026-12-01); GYM_EQ eski "gym" cevabının açıldığı beş kalemdir, değişmez
+const MACH = GYM_EQ.concat(["smith", "hipmach", "pecdeck", "rowmach"]);
+const LOAD = new Set(["db", "kb", "barbell", "medball", "trapbar"].concat(MACH));
 function loaded(ex, P) { return ex.eq.some((alt) => alt.some((k) => LOAD.has(k)) && alt.every((k) => k === "none" || P.eq.has(k))); }
 function injOK(ex, P) {
   for (const j in ex.st) { const s = P.inj[j] || 0, v = ex.st[j]; if ((s === 2 && v >= 2) || (s === 1 && v >= 3)) return false; }
@@ -192,7 +201,7 @@ function bwOnly(ex) { return ex.eq.some((alt) => alt.every((k) => ["none", "pull
 // Ortam ve tercih süzgeci: sessiz ortamda gürültülü hareket yok, dar alanda taşıma / merdiven drili yok, istenmeyen kalıp (baş üstü) yok
 const prefOK = (ex, P) => !(P.quiet && noisy(ex)) && !(P.narrow && (ex.pat.includes("carry") || ex.id === "ladder")) && !ex.pat.some((q) => P.avoidPat.has(q)) && (!ex.gate || P.gates.has(ex.gate)); // gate: yalnız o cevapla gelen hareket (lib)
 const liftOK = (ex, P, pi) => !(pi === 0 && LIFT_OF[ex.id] && !P.learned.has(LIFT_OF[ex.id])); // öğrenilmemiş bar kaldırışı Faz 1'de yok, Faz 2'den itibaren teknik öğrenme
-const FULL_PUSH = ["pushup", "kpushup", "exppush", "archer"];
+const FULL_PUSH = ["pushup", "kpushup", "exppush", "archer", "paralettepush", "ringpush"];
 function lvlFor(pat, P, pi) {
   // Faz 3'te bir üst itiş seviyesi: şınav testi biliniyorsa en az 20 şınav gerekir (15 şınavla okçu şınavına geçilmez)
   if (pat === "hpush") return clamp(Math.max(1, P.pushLvl) + (pi >= 2 && (P.pushN == null || P.pushN >= 20) ? 1 : 0), 1, 3);
@@ -347,7 +356,7 @@ function prescribe(ex, kind, P, pi, ctx) {
     else { p = ACC[k]; r = 60; }
     if (ex.pat.includes("grip") && !ex.pat.includes("carry")) { p = ["2×15", "3×15", "3×12"]; r = 45; }
     // Sadece hafif dambılı olanlar: tekrar yüksek, iniş yavaş, dinlenme kısa (yük hafif: büyük kaldırış dinlenmesi uygulanmaz)
-    const light = P.dbLight && (kind === "main" || kind === "sec") && !P.eq.has("barbell") && !P.eq.has("kb") && !GYM_EQ.some((k) => P.eq.has(k)) && ex.eq.some((a) => a.includes("db"));
+    const light = P.dbLight && (kind === "main" || kind === "sec") && !P.eq.has("barbell") && !P.eq.has("kb") && !P.eq.has("trapbar") && !MACH.some((k) => P.eq.has(k)) && ex.eq.some((a) => a.includes("db"));
     if (light) { p = ["3×15-20", "3×15-20", "4×15-20"]; r = 60; n = "Dambılların hafif: her tekrarı 3 saniyede indir, setin sonu zor gelmeli."; }
     if (longRest(ex) && !light) r = Math.max(r, 120);
     if (ex.mx) p = p.map((v) => v.replace(/×(\d+)(?:-(\d+))?/, (m, a, b) => (+(b || a) > ex.mx ? "×" + ex.mx : m))); // tekrar tavanı başlangıç kilosundan önce (deadlift 2×12 değil 2×8 → %75)
@@ -397,7 +406,7 @@ function prescribe(ex, kind, P, pi, ctx) {
 
 // 5 tekrar maksimum (biliniyorsa) → ilk hafta başlangıç kilosu (RIR 3 bırakacak şekilde)
 // Halter → dambıl (dbbench): toplam yükün ~%80'i, iki dambıla bölünür = dambıl başına 0.4 (bilgi/antrenman-bilimi.md, varsayım)
-const RM_OF = { backsquat: ["squat", 1], frontsquat: ["squat", 0.8], dl: ["dl", 1], rdl: ["dl", 0.6], bench: ["bench", 1], dbbench: ["bench", 0.4], ohp: ["bench", 0.6] };
+const RM_OF = { backsquat: ["squat", 1], frontsquat: ["squat", 0.8], dl: ["dl", 1], sumodl: ["dl", 0.9], rdl: ["dl", 0.6], bench: ["bench", 1], dbbench: ["bench", 0.4], ohp: ["bench", 0.6] };
 // 5RM yoksa muhafazakâr başlangıç tahmini (Ö5; varsayım, bilgi/antrenman-bilimi.md › Başlangıç kilosu). Katsayı × referans kilo (BMI 25'e kadarki kısmı):
 // [dambıl/kettlebell (tek alet), bar ya da plaka (toplam), makine/kablo]; acemi erkek, ~10 tekrar, 3+ tekrar yedekte. Kullanıcı ilk sette düzeltir.
 const KG0 = { squat: [0.15, 0.4, 0.8], hinge: [0.15, 0.5, 0.2], lunge: [0.08, 0.25, 0.3], hpush: [0.12, 0.35, 0.3], vpush: [0.08, 0.2, 0.2], hpull: [0.12, 0.3, 0.4], vpull: [0.1, 0.3, 0.4],
@@ -408,7 +417,7 @@ const careful = (P) => P.age >= 60 || P.age < 18 || P.cautious || !!P.postp; // 
 // Başlangıç kilosunun aleti, kütüphanedeki ilk uygun yük aletinden: "db" | "kb" | "bar" | "plate" | "mach" (yoksa null)
 function kgTool(ex, P) {
   const alt = ex.eq.find((a) => a.some((k) => LOAD.has(k)) && a.every((k) => k === "none" || P.eq.has(k)));
-  return !alt ? null : alt.includes("barbell") ? (PLATE.includes(ex.id) || alt.includes("landmine") ? "plate" : "bar") : GYM_EQ.some((k) => alt.includes(k)) ? "mach" : alt.includes("db") ? "db" : alt.includes("kb") ? "kb" : null;
+  return !alt ? null : alt.includes("barbell") || alt.includes("trapbar") ? (PLATE.includes(ex.id) || alt.includes("landmine") ? "plate" : "bar") : alt.includes("smith") ? "plate" : MACH.some((k) => alt.includes(k)) ? "mach" : alt.includes("db") ? "db" : alt.includes("kb") ? "kb" : null;
 }
 // Not: "Başlangıç ~X kg." 5RM yoksa kilo muhafazakâr bir tahmindir; deneyimli kişiye ilk seansta düzeltme yolu verilir, güçlü kişi haftalarca hafif kalmasın
 // (2026-10-07 raporu; varsayım, bilgi/antrenman-bilimi.md). Dikkatli gruplarda ve en ağır dambılda (artıracak kilo yok) bu cümle yok.
@@ -501,7 +510,7 @@ function warmup(type, P, pi, skip) {
   if (type === "sprint") { add(P.eq.has("outdoor") ? "z2" : cardio, "5 dk hafif tempo"); add("bacaksal", "10/taraf"); add("askip", "2×15 m"); add("wall_drill", "2×5/bacak"); if (P.imp[ph3(pi)] >= 1) add("pogo", "2×15"); if (P.eq.has("outdoor")) add("stride", "2×30 m %60"); }
   // Omuz çevirme (dislo) kardiyodan hemen sonra: 15-20 dk'lık günde ısınma 2 maddeye inse de omuz hazırlığı kalsın
   else if (type === "box") { add(cardio, "5 dk, farklı adımlar"); add("dislo", "10"); add("kedi", "8"); add("wgs", "3/taraf"); add("golge", "2×2 dk (hafif → orta)"); }
-  else if (type === "upper" || type === "cali") { add(cardio, "3 dk hafif"); add("dislo", "10"); add("bilek", "2 dk"); add(P.eq.has("band") ? "pullap" : "ytw", P.eq.has("band") ? "15" : "1 tur"); add(P.eq.has("pullbar") ? "scap" : "wallslide", P.eq.has("pullbar") ? "2×8" : "10"); add("dr", "12/taraf"); }
+  else if (type === "upper" || type === "cali") { add(cardio, "3 dk hafif"); add("dislo", "10"); add("bilek", "2 dk"); add(P.eq.has("band") ? "pullap" : "ytw", P.eq.has("band") ? "15" : "1 tur"); add(P.eq.has("pullbar") ? "scap" : "wallslide", P.eq.has("pullbar") ? "2×8" : "10"); add("dr", "12/taraf"); if (P.eq.has("foamroller") && !P.osteo) add("rollthoracic", "6 yavaş tekrar"); } // köpük rulo varsa üst sırt açma (kemik erimesinde yok)
   // Tüm vücut ve devre günlerinde itiş/çekiş de var: omuz hazırlığı (dislo) kısa ısınmada da kalsın diye öne
   else if (type === "cond") { add(cardio, "3 dk hafif"); add("wgs", "3/taraf"); add("dislo", "10"); if (!add("airsquat", "10 yavaş")) add("bacaksal", "10/taraf"); add("kedi", "8"); } // squat devrede ise bacak hazırlığı bacak sallama
   else { add(cardio, "3 dk hafif"); add("wgs", "4/taraf"); if (type === "fb") add("dislo", "10"); add("bacaksal", "10/taraf"); add("airsquat", "10 yavaş"); add("gbridge", "10"); if (P.imp[ph3(pi)] >= 1) add("pogo", "2×10 hafif"); }
@@ -733,6 +742,56 @@ function shrinkCond(it) {
   if (!Array.isArray(it.p)) return false;
   const f = (v) => String(v).replace(/EMOM (\d+) dk/, (m, n) => (+n > 6 ? "EMOM " + (n - 2) + " dk" : m)).replace(/^(\d+)×\(/, (m, n) => (+n > 4 ? n - 2 + "×(" : m)).replace(/^(\d+)×(\d+ dk \/ )/, (m, n, rest) => (+n > 3 ? n - 1 + "×" + rest : m));
   const np = it.p.map(f); if (np.join("|") === it.p.join("|")) return false; it.p = np; return true;
+}
+// ---------------- yaklaşık harcanan kalori (2026-12-01; bilgi/antrenman-bilimi.md › Kalori) ----------------
+// kcal = (MET − 1) × kilo (kg) × saat. MET: Compendium of Physical Activities (Ainsworth 2011) değerlerinden muhafazakâr seçildi; seans süresi estimate ile aynı
+// süre modelinden (set + dinlenme + geçiş, ısınma, kondisyon süreleri), yani dinlenme payı dahil. Dinlenme metabolizması (1 MET) çıkarılır: yalnız egzersizin kattığı enerji.
+// Sonuç 10 kcal'e yuvarlanır; kişiden kişiye değişen, ölçü değil tahmindir (kilo bilinmiyorsa 70 kg varsayılır).
+const KCAL_KG = 70;
+const MET_WARM = 3.5, MET_COOL = 3.0, MET_TEST = 3.0, MET_TEST_WALK = 4.3, MET_CIRC = 6.0, MET_COND = 6.0, MET_FLEX = 2.5;
+const MET_T = { w: 4.5, r: 4.0, s: 3.0, x: 4.0 }; // kuvvet (dinlenme dahil: Compendium hafif-orta 3,5 / ağır 6,0 arası), vücut ağırlığı, tutuş, diğer
+// Isınma / soğuma / esneklik dışındaki kondisyon ve sıçrama-sprint maddeleri için hareket başına MET (aralık + dinlenme ortalaması)
+const MET_ID = { ip: 8.0, runint: 8.0, burpee: 7.0, sprawl: 7.0, mountain: 6.5, jj: 6.0, mbslam: 6.0, flurry: 6.0, kbswing: 6.0, dbswing: 6.0, battlewave: 6.0, stairs: 6.0, bikeint: 6.0,
+  baground: 5.5, shadowround: 5.0, ladder: 5.0, bikesprint: 4.5, walkint: 4.5, stepjack: 4.5, z2: 4.3, z2m: 5.0, march: 3.5, stride: 5.0, sprint: 5.0 };
+const TEST_WALK = new Set(["km_sure", "yuruyus6"]);
+function kcalKg(kg) { const w = +String(kg == null ? "" : kg).replace(",", "."); return w >= 30 && w <= 250 ? w : KCAL_KG; }
+function metOf(it, b) {
+  const ex = EX[it.x] || {}, pat = ex.pat || [];
+  if (b.warm) return b.name === "Soğuma" ? MET_COOL : MET_WARM;
+  if (b.circ) return MET_CIRC;
+  if (ex.c === "esneklik") return MET_FLEX;
+  if (MET_ID[it.x]) return MET_ID[it.x];
+  if (pat.includes("cond")) return MET_COND;
+  return MET_T[it.t] || MET_T.x;
+}
+// Bir seansın net MET-saniyesi (estimate ile aynı süre kalemleri)
+function metSec(s, wi) {
+  let ms = 0;
+  s.blocks.forEach((b) => {
+    if (b.warm) { b.items.forEach((it) => { const m = /(\d+)\s*dk/.exec(String(it.p)); ms += (metOf(it, b) - 1) * (m ? +m[1] * 60 : 60); }); return; }
+    if (b.tests) b.tests.forEach((id) => { ms += ((TEST_WALK.has(id) ? MET_TEST_WALK : MET_TEST) - 1) * (TEST_MIN[id] || 0) * 60; });
+    if (b.circ) { const rx = String(Array.isArray(b.items[0].p) ? b.items[0].p[Math.min(wi, b.items[0].p.length - 1)] : b.items[0].p); const rounds = +((/^(\d+)\s*tur/.exec(rx) || [0, 3])[1]); ms += (MET_CIRC - 1) * rounds * (b.items.length * 40 + 90); return; }
+    b.items.forEach((it) => { if (b.tests && it.x === "z2") return; ms += (metOf(it, b) - 1) * (itemSec(it, wi) + 30); });
+  });
+  return ms;
+}
+const kcal10 = (kcal) => Math.max(0, Math.round(kcal / 10) * 10);
+// Seans (planın bir günü: type "ai" dahil) → yaklaşık kcal, 10'a yuvarlı. wi: faz içindeki hafta (0-2, varsayılan 1).
+function kcalOf(s, kg, wi) { return kcal10((metSec(s, wi == null ? 1 : wi) * kcalKg(kg)) / 3600); }
+// Birden çok seans (haftalık özet): ham değerler toplanır, sonra yuvarlanır
+function kcalWeek(sessions, kg, wi) { return kcal10((sessions || []).reduce((a, s) => a + metSec(s, wi == null ? 1 : wi), 0) * kcalKg(kg) / 3600); }
+// Program dışı aktivite (L.acts: { t, min, rpe }): zorluk 1-4 hafif, 5-7 orta, 8-10 yoğun; MET Compendium'dan muhafazakâr (yürüyüş 3,5-4,3-5,0 … koşu 6,0-8,3-10,5)
+const ACT_MET = { yuruyus: [3.5, 4.3, 5.0], kosu: [6.0, 8.3, 10.5], bisiklet: [4.0, 6.8, 8.0], yuzme: [5.8, 7.0, 9.8], takim: [5.0, 7.0, 9.0], dovus: [5.0, 7.0, 9.0], yoga: [2.5, 3.0, 4.0], diger: [3.5, 5.0, 6.5] };
+function kcalAct(a, kg) {
+  const m = ACT_MET[a && a.t] || ACT_MET.diger, r = +(a && a.rpe), min = +(a && a.min), lv = r >= 8 ? 2 : r >= 1 && r <= 4 ? 0 : 1;
+  return min > 0 ? kcal10(((m[lv] - 1) * kcalKg(kg) * Math.min(min, 600)) / 60) : 0;
+}
+// Ekranda yazılacak "~320 kcal"
+const kcalText = (n) => "~" + n + " kcal";
+// Açıklama cümlesi: hamilelik, doğum sonrası (0-24 hafta) ve 18 yaş altında kilo verme dili yok, yalnız harcanan enerji bilgisi
+function kcalNote(A) {
+  const base = "Yaklaşık değerdir: hareket türü, kilon ve süreden hesaplanır; kişiden kişiye değişir.";
+  return profile(A || {}).noLoss ? "Seansta harcanan enerjinin yaklaşık değeri. " + base : "Seansta yaklaşık yakılan kalori. " + base;
 }
 const estMax = (s) => Math.max(estimate(s, 0), estimate(s, 1), estimate(s, 2)); // fazın en uzun haftası (5×3 → 4×3 gibi düşüşlerde 2. hafta en uzun olabilir)
 // Gösterilen süre: 5 dk'ya yuvarlı, seçilen süreyi geçmez ("Seans bu süreyi aşmaz"); yalnız sığmayan bir test gününde gerçek tahmin. 20 dk tabanı yok (kısa gün 15 dk olabilir).
@@ -1203,7 +1262,7 @@ function generate(A, opts) {
   };
 }
 
-const api = { aiCheck, aiLib, generate, prevOf, profile, candidates, swapOptions, swapItem, swapBlocked, expandEq, RM_MIN, RM_MAX, eqLegacy, GYM_EQ, GYM_DEFAULT, estimate, DAYS, GOALS, PARQ, VERSION, TEST_GROUPS, eventWeek, kgList };
+const api = { aiCheck, aiLib, generate, prevOf, profile, candidates, swapOptions, swapItem, swapBlocked, expandEq, RM_MIN, RM_MAX, eqLegacy, GYM_EQ, GYM_DEFAULT, estimate, kcalOf, kcalWeek, kcalAct, kcalText, kcalNote, DAYS, GOALS, PARQ, VERSION, TEST_GROUPS, eventWeek, kgList };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.ENGINE = api;
 })(typeof window !== "undefined" ? window : globalThis);
