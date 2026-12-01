@@ -129,7 +129,7 @@ function validStep(A, key) {
   const F = fieldsOf(A, key), miss = (k) => F.includes(k) && missing(A, k);
   switch (key) {
     case "sen":
-      if (miss("age") || !inRange(A.age, 12, 90)) return "Yaşını yaz (12-90).";
+      if (miss("age") || !inRange(A.age, 13, 90)) return "Yaşını yaz (13-90).";
       if (miss("sex")) return "Cinsiyetini seç.";
       if (miss("height") || !inRange(A.height, 120, 230)) return "Boyunu yaz (120-230 cm).";
       if (miss("weight") || !inRange(A.weight, 30, 250)) return "Kilonu yaz (30-250 kg).";
@@ -698,7 +698,7 @@ const mapOf = (keys, f) => (v) => { if (!isObj(v)) return undefined; const o = {
 const str = (max) => (v) => (typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v) : undefined);
 const EXK = Object.keys(LIB.EX), EQK = LIB.EQUIPMENT.map((e) => e.k).concat("gym"), DAYK = E.DAYS.map((d) => d.k);
 const emptyOr = (f) => (v) => (v === "" ? "" : f(v)); // "" = Bilmiyorum / boş; aksi hâlde aralık denetimi
-const ANS_SCHEMA = { age: numIn(12, 90), sex: oneOf(["e", "k"]), height: numIn(100, 250), weight: numIn(30, 250), goalWeight: (v) => (v === "" || v == null ? "" : numIn(30, 250)(v)),
+const ANS_SCHEMA = { age: numIn(13, 90), sex: oneOf(["e", "k"]), height: numIn(100, 250), weight: numIn(30, 250), goalWeight: (v) => (v === "" || v == null ? "" : numIn(30, 250)(v)),
   preg: bool, parq: (v) => (Array.isArray(v) ? v.slice(0, 7).map((x) => (x == null ? null : !!x)) : undefined), parqAck: bool, parqOK: (v) => (v === null || typeof v === "boolean" ? v : undefined),
   cond: listOf(["tansiyon", "astim", "seker", "kemik", "artrit", "denge"]), postp: oneOf(["", "0-6", "6-12", "12-24"]),
   yil: oneOf(["yok", "az", "orta", "cok"]), freq: oneOf(["0", "1-2", "3-4", "5+"]), bg: listOf(["agirlik", "kalistenik", "kosu", "dovus", "takim", "yoga"]), act: oneOf(["otur", "ayakta", "agir"]), sleep: oneOf(["az", "orta", "iyi"]),
@@ -710,7 +710,7 @@ const ANS_SCHEMA = { age: numIn(12, 90), sex: oneOf(["e", "k"]), height: numIn(1
   tests: mapOf(["pushup", "pullup", "plank", "run"], numIn(0, 9999)), rm: mapOf(["squat", "dl", "bench"], numIn(0, 9999)), eqV: numIn(0, 9), qV: numIn(0, 9), cycle: numIn(1, 99), avoid: listOf(EXK), swap: mapOf(EXK, oneOf(EXK)), ai: (v) => { const r = isObj(v) ? E.aiCheck(v) : null; return r && !r.err.length ? r.ai : undefined; },
   exp: oneOf(["yok", "az", "orta", "cok"]), gap: oneOf(["aktif", "kisa", "uzun"]) };
 function cleanAnswers(a) { const o = {}; Object.keys(ANS_SCHEMA).forEach((k) => { if (!isObj(a) || a[k] === undefined) return; const v = ANS_SCHEMA[k](a[k]); if (v !== undefined) o[k] = v; }); return o; }
-const SET_CLEAN = { start: (v) => (ISO_D.test(v) ? v : undefined), age: numIn(12, 90), height: numIn(100, 250), sex: oneOf(["e", "k"]), pauses: (v) => (Array.isArray(v) ? v.filter((p) => typeof p === "string" && ISO_D.test(p)).slice(0, 60) : undefined), calTime: (v) => (/^\d{2}:\d{2}$/.test(v) ? v : undefined) };
+const SET_CLEAN = { start: (v) => (ISO_D.test(v) ? v : undefined), age: numIn(13, 90), height: numIn(100, 250), sex: oneOf(["e", "k"]), pauses: (v) => (Array.isArray(v) ? v.filter((p) => typeof p === "string" && ISO_D.test(p)).slice(0, 60) : undefined), calTime: (v) => (/^\d{2}:\d{2}$/.test(v) ? v : undefined) };
 const strMap = (o, max) => { const r = {}; Object.keys(isObj(o) ? o : {}).slice(0, 200).forEach((k) => { const v = str(max || 20)(o[k]); if (v !== undefined) r[k.slice(0, 40)] = v; }); return r; };
 const cleanSets = (a) => (Array.isArray(a) ? a.slice(0, 30).map((s) => (isObj(s) ? { kg: str(12)(s.kg), v: str(12)(s.v), ok: !!s.ok } : {})) : []);
 const cleanItem = (I) => (isObj(I) && typeof I.x === "string" && I.x.length < 40 ? { x: I.x, sets: cleanSets(I.sets), n: numIn(0, 30)(I.n) } : null);
@@ -939,7 +939,7 @@ const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { retur
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const standalone = () => window.TK_NATIVE || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 // Android uygulaması (APK, GitHub Releases): sürüm = derlemedeki TK_REL; internet varsa son sürüme bakılır, yeniyse "İndir" kartı
-const APK_URL = window.TK_REPO ? "https://github.com/" + window.TK_REPO + "/releases/latest/download/tatami-kampi.apk" : "";
+/*APK*/const APK_URL = window.TK_REPO ? "https://github.com/" + window.TK_REPO + "/releases/latest/download/tatami-kampi.apk" : "";
 async function apkCheck() {
   if (!window.TK_NATIVE || !window.TK_REPO || !window.TK_REL || APP.apk || !navigator.onLine) return;
   try {
@@ -947,7 +947,7 @@ async function apkCheck() {
     const v = r.ok ? parseInt(String((await r.json()).tag_name).replace(/\D/g, ""), 10) : 0;
     if (v > +window.TK_REL) { APP.apk = v; rr(); }
   } catch (e) {}
-}
+}/*APK-SON*/
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = () => /android/i.test(navigator.userAgent);
 const canPush = () => !!(window.TK_PUSH_KEY && APP.reg && APP.reg.pushManager && "Notification" in window);
@@ -966,14 +966,14 @@ function wzInstall() {
     (APP.prompt ? '<div style="margin-top:8px"><button type="button" class="btn sm" data-pub="install">Yükle</button></div>'
       : isIOS() ? HOW_IOS + " Sonra uygulamayı ana ekrandan aç, sorulara orada başla. " + IOS_7 + " " + IOS_SEP : HOW_AND + " Sonra uygulamayı ana ekrandan aç.") + "</div>";
 }
-const HOW_AND = window.TK_REPO ? '<a href="https://github.com/' + window.TK_REPO + '/releases/latest/download/tatami-kampi.apk">Android uygulamasını indir</a>, inen dosyayı açıp kur (bir kereliğine "bilinmeyen kaynaklara izin ver" ister).'
-  : "Tarayıcı menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.";
+/*HOW*/const HOW_AND = window.TK_REPO ? '<a href="https://github.com/' + window.TK_REPO + '/releases/latest/download/tatami-kampi.apk">Android uygulamasını indir</a>, inen dosyayı açıp kur (bir kereliğine "bilinmeyen kaynaklara izin ver" ister).'
+  : "Tarayıcı menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.";/*HOW-SON*/
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 const siteLink = () => '<a href="' + esc(window.TK_SITE) + '" target="_blank" rel="noopener">' + esc(window.TK_SITE.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</a>";
 function appStrips() {
   const out = [], n = NEWS[0];
-  if (APP.apk) out.push(strip({ id: "apk", h: "Yeni sürüm var", t: "<b>Yeni sürüm var</b> · kayıtların yerinde kalır",
-    body: "<p>İndir'e dokun, inen dosyayı aç ve <b>Güncelle</b> de. Kayıtların yerinde kalır.</p>", act: '<a class="btn sm" style="text-decoration:none" href="' + esc(APK_URL) + '">İndir</a>' }));
+  /*APKCARD*/if (APP.apk) out.push(strip({ id: "apk", h: "Yeni sürüm var", t: "<b>Yeni sürüm var</b> · kayıtların yerinde kalır",
+    body: "<p>İndir'e dokun, inen dosyayı aç ve <b>Güncelle</b> de. Kayıtların yerinde kalır.</p>", act: '<a class="btn sm" style="text-decoration:none" href="' + esc(APK_URL) + '">İndir</a>' }));/*APKCARD-SON*/
   if (APP.fresh) out.push(strip({ id: "fresh", h: "Yeni sürüm hazır", t: "<b>Yeni sürüm hazır</b> · kayıtların yerinde kalır", body: "<p>Uygulamanın yeni sürümü indirildi. Kayıtların yerinde kalır.</p>", act: '<button class="btn sm" data-pub="reload">Yenile</button>' }));
   if (inArt()) {
     if (window.TK_SITE && lsGet("tk_site_no") !== "1") out.push(strip({ id: "site", h: "Telefonuna kur", t: "<b>Telefonuna kur</b> · internetsiz çalışır",

@@ -1481,7 +1481,7 @@ function vProgram() {
     return '<button class="' + [t ? "t" : "", w < cw ? "past" : "", w === cw ? "cur" : ""].join(" ") + '" data-act="gowk" data-v="' + w + '" aria-label="Hafta ' + w + (t ? ", test haftası" : "") + '"' + (w === cw ? ' aria-current="true"' : "") + ">" + w + "</button>";
   }).join("") + '</div><p class="small muted">• Test ve hafif hafta · evreler aşağıda</p>';
   // Ayarlar tek yerde (Profil): cevaplar, ekipman, değiştirilen hareketler, yazdırma, takvim orada; burada yalnız yönlendirme
-  h += '<button class="srow progset" data-act="nav" data-v="olcum"><span>' + (X ? "Cevaplar, ekipman, takvim ve yazdırma" : "Takvime aktarma ve ara haftaları") + '<small>Profil › Ayarlar</small></span><i aria-hidden="true">›</i></button>';
+  h += '<button class="srow progset" data-act="nav" data-v="olcum"><span>' + (X ? "Cevaplar, ekipman, takvim" + (window.TK_NATIVE ? "" : " ve yazdırma") : "Takvime aktarma ve ara haftaları") + '<small>Profil › Ayarlar</small></span><i aria-hidden="true">›</i></button>';
 
   P.PHASES.forEach((ph) => {
     const S = P.S[ph.key]; if (!S) return;
@@ -1882,7 +1882,7 @@ function setCevap() {
   return setX("answers") + '<section class="slist">' + (window.TK_SETTINGS_EXTRA ? '<h3 class="catlbl">Yaş ve boy</h3>' : "") +
     '<label class="srow"><span>Yaş</span><input class="inp" id="sage" inputmode="numeric" maxlength="3" value="' + esc(state.settings.age) + '" style="width:80px"></label>' +
     '<label class="srow"><span>Boy<small>cm</small></span><input class="inp" id="sheight" inputmode="numeric" maxlength="3" value="' + esc(state.settings.height) + '" style="width:80px"></label>' +
-    '<p class="snote">Yaş (12-90) ve boy (100-250 cm) yağ oranı, VO₂max ve nabız bölgesi hesaplarında kullanılır.</p></section>';
+    '<p class="snote">Yaş (13-90) ve boy (100-250 cm) yağ oranı, VO₂max ve nabız bölgesi hesaplarında kullanılır.</p></section>';
 }
 function setTakvim() {
   const ps = (state.settings.pauses || []).filter((p) => TK_WEEK.raw(startISO(), p) >= 0).sort();
@@ -2369,8 +2369,8 @@ document.addEventListener("change", (ev) => {
   if (el.id === "wdate") { state.wDate = el.value || todayISO(); render(); return; }
   if (el.id === "tgroup") { state.testGroup = el.value; render(); return; }
   if (el.id === "tw" || el.id === "tr" || el.id === "tk") { if (!T.run) { $("#tw").value = T.p.w; $("#tr").value = T.p.r; $("#tk").value = T.p.k; } return; } // alandan çıkınca sınırlanmış değer görünür
-  if (el.id === "sage" || el.id === "sheight") { // yaş 12-90, boy 100-250: dışındaysa kaydedilmez, eski değer döner
-    const age = el.id === "sage", n = num(el.value), lim = age ? [12, 90, "Yaş 12-90 arasında olmalı."] : [100, 250, "Boy 100-250 cm arasında olmalı."];
+  if (el.id === "sage" || el.id === "sheight") { // yaş 13-90, boy 100-250: dışındaysa kaydedilmez, eski değer döner
+    const age = el.id === "sage", n = num(el.value), lim = age ? [13, 90, "Yaş 13-90 arasında olmalı."] : [100, 250, "Boy 100-250 cm arasında olmalı."];
     if (n == null || n < lim[0] || n > lim[1]) { toast(lim[2]); el.value = age ? state.settings.age : state.settings.height; return; }
     state.settings[age ? "age" : "height"] = n; Store.put("settings", "main"); return;
   }

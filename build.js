@@ -52,7 +52,10 @@ const REPO = process.env.TK_PLAY ? "" : (process.env.TK_REPO || "mehm24et35/tata
 const scripts = "window.TK_NEWS = " + NEWS + "; window.TK_PUSH_KEY = " + JSON.stringify(PUSH.publicKey || "") + "; window.TK_REPO = " + JSON.stringify(REPO) + "; window.TK_REL = " + JSON.stringify(REL) + ";\n" +
   "</script>" + WEB_JS.map((f) => '<script src="js/' + f + "?v=" + BUILD + '"></script>').join("") + "<script>";
 write("dist/web/index.html", head.replace("</head>", withFonts(trHead, LOCAL_FONTS) + "\n</head>") + trBody.replace("/*__DATA__*/", () => scripts) + "\n</body>\n</html>\n");
-WEB_JS.forEach((f) => write("dist/web/js/" + f, read("js/" + f)));
+// Play derlemesinde GitHub APK güncelleme kodu pakete hiç girmez (işaretler js/public.js içinde)
+const cut = (a, z) => ({ [Symbol.replace]: (s, r) => { const x = s.indexOf("/*" + a + "*/"), y = s.indexOf("/*" + z + "*/"); if (x < 0 || y < x) throw new Error("Play işareti yok: " + a); return s.slice(0, x) + r + s.slice(y + z.length + 4); } });
+const PLAY_STRIP = (s) => s.replace(cut("APK", "APK-SON"), 'const APK_URL = "", apkCheck = () => {};').replace(cut("HOW", "HOW-SON"), 'const HOW_AND = "Tarayıcı menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seç.";').replace(cut("APKCARD", "APKCARD-SON"), "");
+WEB_JS.forEach((f) => write("dist/web/js/" + f, f === "public.js" && process.env.TK_PLAY ? PLAY_STRIP(read("js/" + f)) : read("js/" + f)));
 write("dist/web/manifest.webmanifest", JSON.stringify({
   name: "Tatami Kampı", short_name: "Tatami", description: "Kişisel antrenman programı ve adım adım antrenman modu",
   start_url: "./", scope: "./", display: "standalone", orientation: "portrait", lang: "tr",
